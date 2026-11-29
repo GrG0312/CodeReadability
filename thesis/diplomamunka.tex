@@ -458,27 +458,24 @@ Posnett-féle olvashatósági pontszám hat modellből öt esetében szignifiká
 magasabb volt, a sikerrel pedig leginkább a sorhossz, a Halstead-térfogat és az
 entrópia mozgott együtt \cite{szalontai2025readability}.
 
-A \ref{tab:related:models}.~táblázat a bemutatott olvashatósági modelleket, azok
-újraértékelését és a CoReEval benchmarkot foglalja össze.
-A tanított modellek közölt eredményei többnyire bináris címkék osztályozására vonatkoznak,
-és a
-pontosságuk 75 és 85\% között van. Buse és Weimer legjobb osztályozói 75-80\%-os
-pontosságot értek el, Posnett és munkatársai modellje pedig ugyanezen az
-adathalmazon ennél is jobban teljesített. Scalabrino és munkatársai egyesített
-modellje a három adathalmaz 660 kódrészletén 84,4\%-os pontosságot ért el, Mi és
-munkatársai 2022-es modellje pedig átlagosan 85,3\%-ot. Mi és munkatársai 2018-as
-modelljének 83,8\%-os pontossága csak a szélső negyedek osztályozására vonatkozik.
-Ez a teljes adathalmaz osztályozásánál könnyebb feladat, ezért az érték nem
-vethető össze a többivel. Folytonos pontszámon alapuló korrelációt a tanított
-modellek közül csak Buse és Weimer (0,71), valamint Dorn (0,724) közöl. Mindkét
-érték azon az adathalmazon született, amelyen a modellt tanították. A Buse-modell
-korrelációja ezzel szemben a Dorn-féle adathalmazon mindössze 0,309 volt. A
-modellek tehát új kódon valószínűleg gyengébben teljesítenek, mint a saját
-adathalmazukon. Sergeyuk és munkatársai a tanításhoz nem használt kódrészleteken
-mérték újra a modelleket. Ott csak a Scalabrino-féle modell ért el mérsékelt
-egyezést (a Matthews-féle korrelációs együttható 0,325), a többi modellé nulla
-körül maradt. A CoReEval eredményei szerint Java-kódon az LLM-ek korrelációja
-(0,25) közel azonos a Scalabrino-féle modellével (0,27).
+A \ref{tab:related:models}.~táblázat a bemutatott olvashatósági modelleket,
+azok újraértékelését és a CoReEval benchmarkot foglalja össze.
+A tanított modellek közölt eredményei többnyire a bináris címkék osztályozására vonatkoznak,
+a pontosságuk pedig 75 és 85\% között van.
+Buse és Weimer legjobb osztályozói 75-80\%-os pontosságot értek el,
+míg Posnett és munkatársai modellje pedig ugyanazon az adathalmazon ennél is jobban teljesített.
+Scalabrino és munkatársai egyesített modellje a három adathalmaz 660 kódrészletén 84,4\%-os pontosságot ért el,
+Mi és munkatársai 2022-es modellje pedig átlagosan 85,3\%-ot.
+Mi és munkatársai 2018-as modelljének 83,8\%-os pontossága csak a szélső negyedek osztályozására vonatkozik,
+ami a teljes adathalmaz osztályozásánál egy jóval könnyebb feladat, ezért az érték nem vethető össze a többivel.
+Folytonos pontszámon alapuló korrelációt a tanított modellek közül csak Buse és Weimer (0,71), valamint Dorn (0,724) közöl,
+viszont mindkét érték azon adathalmaz alapján készült, amelyen a modellt tanították.
+A Buse-modell korrelációja ezzel szemben a Dorn-féle adathalmazon mindössze 0,309 volt,
+eszerint tehát új kódon valószínűleg gyengébben teljesítenek a modellek, mint a saját adathalmazukon.
+Sergeyuk és munkatársai ennek megfelelően a tanításhoz nem használt kódrészleteken mérték újra a modelleket.
+Ott csak a Scalabrino-féle modell ért el mérsékelt egyezést (a Matthews-féle korrelációs együttható 0,325),
+a többi modellé nulla körül maradt.
+A CoReEval eredményei szerint Java-kódon az LLM-ek korrelációja (0,25) közel azonos a Scalabrino-féle modellével (0,27).
 
 \begin{table}[htb]
 	\centering
@@ -519,6 +516,7 @@ körül maradt. A CoReEval eredményei szerint Java-kódon az LLM-ek korreláci�
 		Hibrid neurális háló &
 		A három adathalmaz kódrészletei bináris címkékkel &
 		85,3\% átlagos pontosság \\
+		\hline
 		\hline \hline
 		Sergeyuk és mtsai \cite{sergeyuk2024reassessing} &
 		Négy korábbi modell újraértékelése ismeretlen kódon &
@@ -554,10 +552,11 @@ Ez a fejezet azt a kísérletet ismerteti, amellyel a kutatási kérdéseket
 vizsgálom. Kiindulásként bemutatom az emberek által annotált adathalmazt, amely
 a kódrészleteket és azok olvashatósági pontszámait tartalmazza. Ezt követi a
 vizsgált LLM-ek, valamint azon vizsgálati tengelyek leírása, amelyek mentén az
-LLM-ek egyezését %szb: teljesítményét
-összehasonlítom. Ezután a kódrészletek LLM-ek általi pontozásának menetét írom
-le. A rákövetkező szakaszban azokat a statisztikai módszereket mutatom be,
-amelyekkel az egyezést és a tengelyek hatását mérem. A fejezet azoknak a
+LLM-ek teljesítményét összehasonlítom. Ezután a kódrészletek LLM-ek általi
+pontozásának menetét írom le. A rákövetkező szakaszban azokat a statisztikai
+módszereket mutatom be, amelyekkel az egyezést mérem. Ezt követi annak leírása,
+hogyan vizsgálom a tengelyek hatását, és hogy hogyan vetem össze az LLM-eket egy
+korábbi, nem LLM-alapú olvashatósági modellel. A fejezet azoknak a
 kódmetrikáknak a bemutatásával zárul, amelyeknek a pontszámokkal való
 együttmozgását vizsgálom.
 
@@ -571,10 +570,7 @@ gyűjtötte, és tette közzé a Hugging Face platformon \cite{krodinger2023merg
 Az adathalmaz bejegyzései a kódrészletet és a hozzájuk tartozó emberi pontszámok átlagát tartalmazza.
 A pontozás egy 1-től 5-ig terjedő skálán, ahol az 1 a nagyon nehezen, az 5 a nagyon könnyen
 olvasható kódot jelöli. Az átlagoláson kívül más feldolgozást nem végeztek az
-adatokon. A CoReEval benchmark többek között ugyanezt a 421 kódrészletet
-tartalmazza, ezért a két munka eredményei ezeken a kódrészleteken közvetlenül %szb: nem mondanám, hogy közvetlenül. Az akkor lenne, ha pont ugyanezt a 421-et használták volna. 
-%Meg nem is biztos, hogy össze akarod hasonlítani a te eredményeidet az övékével, nem?
-összehasonlíthatóak \cite{ouedraogo2025coreeval}.
+adatokon.
 
 A három forrásból származó kódrészletek több szempontból is különböznek
 egymástól. Buse és Weimer 100 kódrészlete rövidebb. Átlagosan 7,7 soros
@@ -613,19 +609,19 @@ mindegyikét kilenc hallgató értékelte \cite{scalabrino2016improving}.
 	\label{tab:method:dataset}
 \end{table}
 
-Az LLM-ek pontszámainak összehasonlítási alapját az adathalmaz emberi
-átlagpontszámai adják. %szb: ez picit nyakatekert mondat lett
-Az első kutatási kérdés (\textit{research question}, RQ) a következő:
-
-\textbf{RQ1:} \textit{Mennyire képesek a kis méretű, nyílt súlyú LLM-ek a kód
-olvashatóságát becsülni, és mely modellek becsülik jobban?}
-
 \section{A kísérlethez használt modellek és vizsgálati tengelyek}
 \label{sec:method:models}
 
+A vizsgálati tengelyek azokat a tényezőket jelentik, amelyek hatással lehetnek a
+modellek teljesítményére. Négy tengelyt elemzek: a kvantálást, a modellméretet, 
+a gondolkodási módot és a promptolási stratégiát.
+Egy tengely hatásának méréséhez olyan pontozásokat hasonlítok össze,
+amelyek csak az adott tényezőben térnek el egymástól.
+Ez a szakasz először a vizsgált modelleket mutatja be, majd a négy tengelyt egyenként.
+
 A kísérlet folyamán hat lokálisan futtatott modellt vizsgálok, amelyek három
-modellcsaládból származnak. A Gemma-4 család három méretben (E4B, 12B és 31B), a
-Qwen3.5 család két méretben (4B és 9B), a Qwen3.8 család pedig egy méretben
+modellcsaládból származnak. A Gemma-4 család három méretben (E4B, 12B és 31B),
+a Qwen3.5 család két méretben (4B és 9B), a Qwen3.8 család pedig egy méretben
 (27B) szerepel. Mindegyik modell nyolcbites (\textit{Q8\_0}), illetve négybites
 kvantálással érhető el. A négybites változatokat a \textit{Q4\_K\_M} módszerrel
 kvantálták. A Qwen3.8 négybites változata ilyen formában nem volt elérhető,
@@ -665,75 +661,47 @@ nem méri.} A modelleket a következő táblázat összegzi:
 	\label{tab:method:models}
 \end{table}
 
-A vizsgálati tengelyek azokat a tényezőket jelentik, amelyek hatással lehetnek a
-modellek teljesítményére. Négy tengelyt elemzek: a kvantálást, a modellméretet, 
-%szb: valahogy elszeparálnám azt amiket már említettél, pl. az előbb említett kvantálás és modellméretet, illetve ezeken felül a gondolkodási módot és a promptolási stratégiát
-% alternatívaként kiveheted a tengelyek bemutatásának közepéről ezt az összefoglalót a tengelyekről, és beteheted azok elé vagy mögé
-a gondolkodási módot és a promptolási stratégiát. %szb: from future: egyre biztosabbnak érzem, hogy ezt ki kéne venni innen. Tök random, hogy 2 tengely után összefoglalsz, 
-% majd a kövi tengely ezután, az utolsó pedig a kövi sectionben van.
+A kvantálás hatásának mérése érdekében ugyanannak a modellnek a nyolc- és négybites változatát
+hasonlítom össze, azonos gondolkodási móddal és promptolási stratégiával.
+A Qwen3.8 négybites változata más kvantálási módszert használ, mint a többi modell,
+ezért ennél a modellnél a két kvantálás eredményeinek eltérésében a módszer különbsége is szerepet játszhat.
 
-A modellek mindegyike hibrid, vagyis képes gondolkodó (\textit{thinking}) és
+A modellméret tengelyén kizárólag azonos családba tartozó modelleket vetek össze,
+azonos kvantálással, gondolkodási móddal és promptolási stratégiával.
+A különböző családba tartozó modelleket nem hasonlítom össze egymással,
+mert ezek nem csak egy tulajdonságban térnek el.
+A Gemma-4 család esetében a három méretet együtt vizsgálom,
+a különbségeket pedig a méretek páronkénti összehasonlításával mérem.
+A Qwen3.5 családban a 4B és a 9B méretű modell áll egymással szemben.
+A Qwen3.8 27B egyetlen méretben szerepel, ezért a modellméret tengelyén nincs vele azonos családba tartozó modell.
+
+A kísérlet folyamán használt modellek mindegyike hibrid, vagyis képes gondolkodó (\textit{thinking}) és
 közvetlen válaszadó (\textit{no-thinking}) módban is ugyanazokkal a súlyokkal
-futni. Minden hibrid modellt %szb: az előbb mondtad, hogy mindegyik hibrid, így nem szükséges ismét ez a jelző
-mindkét módban lefuttatok. Mivel mindkét módban ugyanaz a modell fut, így a
-közöttük tapasztalható eltérés csakis a gondolkodásból eredhet, ezért a
-gondolkodás hatása egyéb tényezők befolyásától függetlenül elemezhető.
-Gondolkodó módban a modell legfeljebb 4096 token hosszan gondolkodhat a válasz
-megadása előtt. %szb: ha már ezt említed, a nem gonfolkodó módot is említheted, vagy alternatívaként ez elé hozhatod a tokenlimit kapcsán leírtakat.
-% mármint itt picit furán hangzik, hogy említesz egy speciális esetben figyelembe vett limitet azon a ponton ahol még egyáltalán nem volt szó a limitről
+futni. Minden modellt mindkét módban lefuttatok.
+A gondolkodási mód vizsgálatakor ugyanannak a modellnek a két módját vetem össze,
+azonos kvantálással és promptolási stratégiával.
+Mivel mindkét módban ugyanaz a modell fut, így a közöttük tapasztalható eltérés
+csak a gondolkodásból és a használt mintavételi beállítások hatásaiból eredhet.
 
-A méret %szb: modellméret
-tengelyén kizárólag azonos családba tartozó modelleket vetek össze. A különböző
-családba tartozó modelleket nem vetem össze egymással, mert ezek nem csak egy
-tulajdonságban térnek el. A Qwen3.8 27B egyetlen méretben szerepel, ezért a
-méret tengelyén nem kap párt. %szb: nem feltétlen gondolkoznék párokban ennyire explicit. Persze végső soron amikor 2 modellt hasonlítunk össze, akkor az egy pár, igen, 
-% de pl. a gemma esetén amikor van 3 modellünk, akkor kifejezetten hármasként hasonlítjuk öket össze. Persze, ennek része az, hogy párba "rendezve" is vizsgáljuk a teljesítménykülönbséget, 
-% de ha egyet hátrébblépünk, akkor a valóság az, hogy három modellt vizsgálunk. Pl. amikor lesz az ábrád (felteszem, még nem néztem) akkor nem 2 hanem 3 modell lesz összekötve
-%Illetve azért itt árnyalnám a képet: a 3.5-ös modelltől azért nincs olyan távol.
-% nyugodtan írd, hogy ez a modell a Qwen3.5 27B modell továbbtanított változata, ezért azért valamelyest összevethető.
-% tehát köztvetlen nem szabad összevetni olyan súllyal mint a többi modellpárt, de igenis említésre méltó, hogy hogyan viszonyul a kisebb
-% 3.5-ösökhöz. Csak említeni kell, hogy persze ez nem lesz teljesen helyénvaló összehasonlítás. 
-% azt is említheted, hogy mégis azért választottad ezt a modellt, mert ez az egyik legnépszerűbb local modell codingra
-Mivel kevés modellt vizsgálok, így egy általánosabb következtetést csak akkor
-fogalmazok meg, ha a méret szerinti párok összevetése minden családban hasonló
-eredményt ad. %szb: ezt nem fotnos leírni, picit furán hangzik. Nagyon sokmindenre leírhatnád, hogy mikor adhatsz általános következtetést, de
-% ugyanakkor még akkor se adhatsz, hisz csak 2 modellcsaládot vizsgálsz... Ahhoz, hogy általánosat adj, sokkal többet kéne
-% Szóval egyfelől adja magát ez, másfelől meg belekötési lehetőséget adsz
-
-A tengelyeken kialakított párok alapján adható meg a válasz a második kutatási
-kérdésre:
-
-\textbf{RQ2:} \textit{Milyen hatással van a kvantálás, a modellméret, a
-gondolkodási mód és a promptolási stratégia az LLM-ek értékelési teljesítményére?}
+A promptolási stratégia tengelyén ugyanannak a modellnek ugyanazzal a
+kvantálással és gondolkodási móddal kapott pontszámait hasonlítom össze a négy
+stratégia között. Ehhez minden modell minden kvantálásban és gondolkodási módban mind
+a négy stratégiával pontozza az adathalmazt.
 
 \section{A kódrészletek LLM-ek általi pontozásának menete}
 \label{sec:method:judging}
 
 A modellek mindegyike mindkét kvantálásban, mindkét gondolkodási módban és
 minden promptolási stratégiával végigfut az adathalmazon, és pontozza az egyes
-kódrészleteket. Egy modellnek egy adott kvantálással, gondolkodási móddal és
-promptolási stratégiával végzett pontozását a továbbiakban \textbf{futásnak}
-nevezem. A hat modell, a két kvantálás, a két gondolkodási mód és a négy
-promptolási stratégia összesen 96 futást eredményez. Minden futásban a modell
-minden kódrészletet egyszer pontoz.
-
-A négy promptolási stratégia abban tér el egymástól, hogy mennyire pontosan
-fogalmazzák meg a feladatot. A \textit{zero-shot} stratégia közvetlenül
-pontszámot kér, és csupán a skála két végpontját (1 - legrosszabb, 5 - legjobb)
-határozza meg. A \textit{zero-shot-detailed} stratégia ezen túl felsorolja az
-értékelés szempontjait (elnevezések, szerkezet és vezérlési folyam, formázás,
-megjegyzések, idiómák), valamint szavakkal leírja az öt pontozási szintet. A
-\textit{one-shot} stratégia egyetlen, kiváló (5-ös) példát mutat a modellnek, a
-\textit{few-shot} stratégia pedig három példát, amelyek pontszáma 1, 3 és 5. A
-példák Java nyelven íródtak és kifejezetten erre a célra készültek. Nem az
-adathalmazból származnak, így nem befolyásolják a modelleket az értékelésben. %szb: rossz megfogalmazás: ha tudnánk, hogy nem befolyásolják a modelleket, akkor minek vizsgálnánk. Itt 
-% ehelyett az a lényeg, hogy elkerüljük a data contaminationt - de elég csak annyit írnod ahelyett hogy kifejezetten erre a célra készültek, hogy ezek a kiértékeléshez használt adathalmaztól
-% független kódok
-A három adott példa ugyanazt a feladatot oldja meg három különböző olvashatósági
-szinten. A promptok teljes szövege %szb: mivel pár mondat óta már csak a few-shot-ot magyarázod (helyesen), segítsd az olvasót visszazökkenni egyel hátrébb, a promptokhoz.
-% azt, hogy "A promptok" hirtelen az olvasó a few shot kapcsán próbálja meg értelmezni
-% segíts: a kiértékelés során használt négy prompt pl.
-az \ref{app:prompts}.~függelékben található.
+kódrészleteket. Egy modellt egy adott kvantálással és gondolkodási móddal a
+továbbiakban \textbf{modellváltozatnak} nevezek. A hat modell a két kvantálásban
+és a két gondolkodási módban összesen 24 modellváltozatot ad. Egy
+modellváltozatnak egy adott promptolási stratégiával végzett pontozását a
+továbbiakban \textbf{futásnak} nevezem.
+Minden modellváltozathoz így négy futás tartozik, ez összesen 96 futást jelent.
+A promptolási stratégia azért nem része a modellváltozatnak,
+mert a stratégiákat egy modellváltozat négy futásán belül hasonlítom össze.
+Minden futásban a modell minden kódrészletet egyszer pontoz.
 
 Minden stratégia esetén a rendszerprompt (\textit{system prompt}) szigorú
 olvashatósági értékelő szerepébe helyezi a modellt, és rögzíti, hogy a válasz
@@ -742,16 +710,26 @@ egyetlen, 1 és 5 közötti egész szám kell, hogy legyen, amelyet
 két végpontja tehát nem a stratégiák része, hanem a rendszerprompt közös része,
 amely minden stratégiánál ugyanaz. A felhasználói prompt (\textit{user prompt})
 a nyelv megnevezésével (\texttt{Language: Java}) kezdődik, amelyet a stratégia
-esetleges példái, majd az értékelendő kódrészlet követnek. 
-%szb: szerintem itt van egy törés, hisz elkezd kissé másról szólni a bekezdés. lehet érdemes törni
+esetleges példái, majd az értékelendő kódrészlet követnek.
+
+A négy promptolási stratégia abban tér el egymástól, hogy mennyire pontosan
+fogalmazzák meg a feladatot. A \textit{zero-shot} stratégia közvetlenül
+pontszámot kér, de a rendszerprompt közös részén túl semmilyen további
+útmutatást nem ad. A \textit{zero-shot-detailed} stratégia ezen túl felsorolja az
+értékelés szempontjait (elnevezések, szerkezet és vezérlési folyam, formázás,
+megjegyzések, idiómák), valamint szavakkal leírja az öt pontozási szintet. A
+\textit{one-shot} stratégia egyetlen, kiváló (5-ös) példát mutat a modellnek, a
+\textit{few-shot} stratégia pedig három példát, amelyek pontszáma 1, 3 és 5.
+A három példa ugyanazt a feladatot oldja meg három különböző olvashatósági szinten.
+A példák Java nyelvű, a kiértékeléshez használt adathalmaztól független kódrészletek.
+A kiértékelés során használt négy prompt teljes szövege az \ref{app:prompts}.~függelékben található.
+
 A modellek az emberi átlagpontszámokkal megegyező, 1-től 5-ig terjedő skálán
 pontoznak, ám egész pontszámot adnak, míg az emberi pontszám több értékelő
 átlaga. Emiatt az emberi és a modell által adott pontszámok értéke közvetlenül
 nem vethető össze, ezért az egyezést elsősorban a sorrend egyezésével mérem. A
-pontszámok értékének összehasonlításánál azt egyezésnek tekintem, ha a modell
-pontszáma egy pontnál kevesebbel tér el az emberi átlagtól. %szb: hu, ez viszont módszertanilag rossz szerintem... 
-% Ez azt jelenti, hogy az emberek által 3.99-nek jelöltre ha a modell 3-mat mond, az stimmel? Nem csak akkor kéne 
-% egyezőnek nevezni valamit, ha pluszmínusz 0.5 az eltérés - tehát az átlag kerekített értékéhez passzol?
+pontszámok értékének összehasonlításánál azt tekintem pontos egyezésnek, ha a
+modell pontszáma megegyezik a legközelebbi egészre kerekített emberi átlaggal.
 
 A modell válasza legfeljebb 64 token lehet. Gondolkodó módban a gondolkodás
 legfeljebb 4096 tokent használhat. Ha a válasz a keret kimerülése miatt csonkul,
@@ -759,12 +737,10 @@ az nem tekinthető értékelhető válasznak: rögzítem, és a válaszadási ar
 beszámítom, de nem pótolom új válasszal. Hasonlóképpen nem értékelhető az a
 válasz, amelyből hiányzik a pontszám, vagy amely a skálán kívül esik.
 
-Egy LLM a választ tokenenként állítja elő, és minden lépésben a lehetséges
-folytatások közül választ. %szb: ici-picit fura ezt úgy olvasni, hogy már többször ez evidenciaként volt kezelve, itt meg 0-ról kezded el írni a tokenről tokenre generálás módszerét
-A választás véletlenszerűségét a mintavételi beállítások szabályozzák, ilyen
-például a hőmérséklet (\textit{temperature}). A mintavételi beállításokat a
-modellek készítőinek ajánlásai alapján adom meg, külön a gondolkodó és a
-közvetlen válaszadó módokra is egyaránt (\ref{tab:method:sampling}.~táblázat).
+A válasz tokenjeinek kiválasztásában a véletlenszerűséget a mintavételi beállítások szabályozzák,
+ilyen például a hőmérséklet (\textit{temperature}). A mintavételi beállításokat a
+modellek fejlesztőinek ajánlásai alapján adom meg, külön a gondolkodó és a
+közvetlen válaszadó módra is (\ref{tab:method:sampling}.~táblázat).
 A meg nem adott paraméterek alapértelmezett értéket vesznek fel. A
 véletlenszám-generátor kezdőértéke minden pontozáskor ugyanaz (35420).
 
@@ -796,13 +772,11 @@ véletlenszám-generátor kezdőértéke minden pontozáskor ugyanaz (35420).
 \section{Az egyezés mérésének és a statisztikai elemzés módszerei}
 \label{sec:method:statistics}
 
-Ebben a szakaszban azokat a módszereket mutatom be, amelyekkel az első három %szb: de hisz eddig csak 2-t definiáltál ezelőtt
-kutatási kérdésre keresem a választ. Elsőként azokat a mérőszámokat ismertetem,
-amelyek segítségével egy futás pontszámait kódrészletenként összevetem az emberi
-átlagpontszámokkal (RQ1). Ezután az eredmények megbízhatóságának becslését írom
-le, valamint hogy miként hasonlítom össze a tengelyek párjait és a promptolási
-stratégiákat (RQ2). Végül arra is kitérek, hogy hogyan vetem össze az LLM-eket a
-korábbi, nem LLM-alapú olvashatósági modellekkel (RQ3).
+Az LLM-ek pontszámait az adathalmaz emberi átlagpontszámaival vetem össze.
+Az első kutatási kérdés (\textit{research question}, RQ) tehát a következő:
+
+\textbf{RQ1:} \textit{Mennyire képesek a kis méretű, nyílt súlyú LLM-ek a kód
+olvashatóságát becsülni, és mely modellek becsülik jobban?}
 
 \subsection{Az egyezés mérőszámai}
 
@@ -842,9 +816,8 @@ kódot, amelyet az emberek csupán közepesnek tartanak. Ezt a fajta eltolódás
 \textbf{átlagos abszolút eltérés} (\textit{Mean Absolute Error}, MAE) mutatja
 meg. Ez azt méri, hány ponttal tér el átlagosan a futás pontszáma az emberi
 átlagtól. A \textbf{pontos egyezések aránya} ugyanezt szemléletesebben adja meg:
-azt, hogy a válaszok mekkora része esik közel az emberi átlaghoz. Pontos
-egyezésnek az számít, ha a futás pontszáma az emberi átlagtól kevesebb mint egy
-ponttal tér el.
+azt, hogy a válaszok mekkora része egyezik az emberek kerekített átlagpontszámával. Pontos
+egyezésnek az számít, ha a futás pontszáma megegyezik az egész számra kerekített emberi átlaggal.
 
 Két értékelő pontszáma véletlenül is egyezhet, főleg ha mindkettő a skála
 közepét használja, ezért a \textbf{négyzetesen súlyozott Cohen-féle $\kappa$}
@@ -896,37 +869,30 @@ vizsgálatakor, a két érték közötti kis különbség abból is adódhat, ho
 ezek a specifikus kódrészletek kerültek az adathalmazba. Ezt a \textbf{p-érték}
 mutatja meg: minél kisebb, annál kevésbé valószínű, hogy ekkora különbség csak
 az adathalmaz összetétele miatt jöjjön létre. Ha a p-érték 0,05 alatt van, a
-különbséget szignifikánsnak tekintem. %szb: szerintem ezt nem csak te, hanem mindenki ezt a határt húzza meg általában. Tehát pl. írhatod hogy szignifikánsnak tekinthető
-A p-értéket szintén a bootstrap eljárással becsülöm.
+különbség szignifikánsnak tekinthető. A p-értéket szintén a bootstrap eljárással
+becsülöm. Mivel a sok összehasonlítás miatt nagyobb az esélye annak,
+hogy valamelyik különbség csak véletlenül tűnik szignifikánsnak, ezért ennek ellensúlyozására a
+\textbf{Holm-korrekciót} alkalmazom, amely szigorúbbá teszi a szignifikancia küszöbét.
 
-\subsection{Az eredmények összehasonlítása}
+\section{A tengelyek hatásának vizsgálata}
+\label{sec:method:comparison}
 
-Egy modellt egy adott kvantálással és gondolkodási móddal a továbbiakban
-\textbf{modellváltozatnak} nevezek, így minden modellváltozathoz négy futás
-tartozik: promptolási stratégiánként egy.
+A második kutatási kérdésre a négy tengely hatásának vizsgálata ad választ:
 
-%szb: szerintem fura ez a modellváltozat "fogalom". Tulajdonképpen van 4 tengelyed, de van egy csomóféle kategorizálásod:
-% modell: a 6féle modell
-% modellcsalád: a 2 vagy 3féle modellcsalád
-% modellváltozat: 24 változat
-% futás: a 96 futás
-% a modell és modellcsalád oké, ezeket nem te vezeted be. Viszont az utóbbi 2 szerintem már csak komplexitást ad hozzá. lehet, elég lenne csak a futás
+\textbf{RQ2:} \textit{Milyen hatással van a kvantálás, a modellméret, a
+gondolkodási mód és a promptolási stratégia az LLM-ek értékelési teljesítményére?}
 
-A tengelyek hatását modellváltozatok párjainak összehasonlításán keresztül
-vizsgálom. %szb: főleg azért fura ez, mert a promptolás is egy tengely, az mégis 1fajta modellváltozatnak számít az általad adott definíció szerint
+A kvantálás, a modellméret és a gondolkodási mód hatását modellváltozatok
+párjainak összehasonlításán keresztül vizsgálom.
 Egy pár két modellváltozata kizárólag egy vizsgált tulajdonságban különbözik,
 például ugyanannak a modellnek a négy- és nyolcbites változata ugyanabban a
 gondolkodási módban. A két modellváltozat Spearman-korrelációját csak azokon a
 kódrészleteken számolom ki, amelyek mindkettő futásaiban értékelhető pontszámot
-kaptak, így a két modellváltozatot ugyanazokon a kódrészleteken vizsgálom. A két
-korreláció különbségének p-értékét a bootstrap eljárással becsülöm. %szb: már írtad fentebb, hogy a p érték bootstrap-es lesz, sztem ezt nem kell már ismételgetni
+kaptak, így a két modellváltozatot ugyanazokon a kódrészleteken vizsgálom.
 A modellváltozatok Spearman-korrelációját kétféleképpen hasonlítom össze: a négy
 promptolási stratégiával készült futás korrelációinak átlagán, valamint
 stratégiánként külön-külön is, mivel egy tulajdonság hatását a prompt is
-befolyásolhatja. Egy tengelyen több párt hasonlítok össze, és minél több az
-összehasonlítás, annál nagyobb az esélye annak, hogy valamelyik csak véletlenül
-tűnik szignifikánsnak. Ennek ellensúlyozására a \textbf{Holm-korrekciót}
-alkalmazom, amely szigorúbbá teszi a szignifikancia küszöbét.
+befolyásolhatja. A különbségek p-értékeire a Holm-korrekciót alkalmazom.
 
 A Spearman-korreláció mellett azt is megvizsgálom, hogy a modellváltozat-pár
 melyik modellváltozatának pontszámai esnek közelebb az emberi
@@ -944,85 +910,57 @@ stratégia a modellváltozatok többségénél következetesen előrébb vagy h�
 kerül-e, mint ami a véletlenből adódna. Így minden modellváltozatot egyetlen
 adatként kezel, és arra ad választ, hogy van-e általánosan jobb stratégia. A
 második módszer a stratégiákat páronként hasonlítja össze. Egy stratégiapárnál
-az összes modellváltozat átlagos Spearman-korrelációját vetem össze, és a
-különbség p-értékét a bootstrap eljárással becsülöm. A négy stratégiából hat pár
-adódik, ezért itt is Holm-korrekciót alkalmazok. Ugyanezt az összehasonlítást
-modellváltozatonként külön is elvégzem. A két módszer eltérő eredményt is adhat.
+az összes modellváltozat átlagos Spearman-korrelációját vetem össze.
+A négy stratégiából hat pár adódik, ezért itt is Holm-korrekciót alkalmazok.
+Ugyanezt az összehasonlítást modellváltozatonként külön is elvégzem.
+A két módszer eltérő eredményt is adhat.
 A Friedman-próba stratégiánként csupán 24 értéket lát, minden modellváltozatból
 egyet, a bootstrap eljárás viszont kódrészletenként dolgozik, így a
 kisebb különbségeket is kimutathatja. Ezért az eredmények közlésekor mindig
 rögzítem, hogy az adott állítás melyik módszeren alapul.
 
-\subsection{Összevetés a korábbi olvashatósági modellekkel}
-%szb: ez szerintem picit elkülönül az eddigi sectiontől, ahol a kiértékelési metrikákat írod.
-% eddig az volt a kérdés, hogy hogyan mérsz
-% most meg hirtelen az, hogy mihez hasonlítod az LLMeket, kvázi for context. Én ezt lehet külön sectionba tenném, esetleg a rákövetkezővel összevonnám.
+\section{Összevetés a Scalabrino-féle modellel}
+\label{sec:method:classical}
 
-A harmadik kutatási kérdés a következő: %szb: kicsit fura, hogy csak úgy szinte out of nowhere megjelenik a harmadik RQ. Valami minimális bevezetőre lenne szükség
+Az LLM-ek egyezését egy korábbi, nem LLM-alapú olvashatósági modell egyezésével
+is összevetem, hogy legyen mihez viszonyítani. A harmadik kutatási kérdés a
+következő:
 
-\textbf{RQ3:} \textit{Hogyan viszonyulnak az LLM-ek a korábbi, nem LLM-alapú
-olvashatósági modellekhez?}
+\textbf{RQ3:} \textit{Hogyan viszonyulnak az LLM-ek egy korábbi, nem LLM-alapú
+olvashatósági modellhez?}
 
-Számszerű összevetést kizárólag Scalabrino és munkatársai átfogó modelljével
-tudok végezni, %szb: akkor miért írod többes számban a subsection címet és az RQ3mat?
-mivel ennek a modellnek a kimeneteit Ouédraogo és munkatársai ugyanerre az
-adathalmazra közzétették %szb: ez nem magyarázat arra, hogy más modellre végezz összevetést. 
-%Ne érts félre, nem azt akarom elérni h bevonj más modellt, csak a magyarázat nem megfelelő. Valójában nem is kell magyarázkodnod, csak simán azt mondani, hogy
-% összeveted egy korábbi nem LLM alapú modellel. És akkor adja magát, hogy azzal a modellel vesd össze ami a többi korábbi módszert is ötvözi. Szóval nincs okod magyarázkjosdni...
-\cite{scalabrino2018comprehensive,ouedraogo2025coreeval}. %szb: scalabrinot a scalabrinos modell után citeold, másikat az Oué-ék munkája után
-A kimeneteket a kód alapján párosítottam a kódrészletekkel. A CoReEval
-adatfájljaiban a Dorn-féle kódrészletek emberi pontszámai egy sorral el vannak
-csúszva a kódhoz képest, ezért az emberi pontszámok közül a saját adathalmazom
-értékeit használom.
+Az összehasonlítást Scalabrino és munkatársai átfogó modelljével végzem,
+mert ez a korábbi modellek jellemzőit egyesíti~\cite{scalabrino2018comprehensive}.
+Ennek a modellnek a kimeneteit Ouédraogo és munkatársai ugyanerre az
+adathalmazra közzétették a CoReEval benchmark részeként~\cite{ouedraogo2025coreeval}.
 A modell kimeneteire ugyanúgy kiszámolom az emberi átlagpontszámokkal vett
 Spearman-korrelációt, és ezt minden saját modellváltozatom négy futásának
-átlagos Spearman-korrelációjával vetem össze. A különbség p-értékét a bootstrap
-eljárással becsülöm, és a 24 összehasonlításra Holm-korrekciót alkalmazok. A
-futásokra kiszámolt AUC viszont nem hasonlítható közvetlenül a Scalabrino-féle
-modell közölt AUC-jéhez. Az a modell egy betanított osztályozó, amelyet 660
-kódrészleten, más küszöbbel értékeltek, az LLM-ek viszont semmilyen tanítást nem
-kaptak, %szb: ezt fura olvasni, azért be vannak tanítva, ink. csak mondjuk nem az olvashatóság feladatára lettek finomhangolva feltétlen
-és 421 kódrészleten futnak. %szb: ne azt mondd, hogy ennyin futnak, hanem azt, hogy te ennyi Java kódok értékelsz ki, ezért nyilván a scalabrinos modellt is csak ezekre futtatod, hogy 
-% összehasonlítható legyen
-
-A többi, korábbi modellek eredményei más adatokon és más feltételek mellett
-születtek, ezért az LLM-eket velük csak szempontok szerint vetem össze. %szb: ezt nem értem. Mely korábbi modellekre gondolsz?
-% más olvashatósági modellekre? Pl. buse? - gondoltam volna, de az pont nem más adaton született, mert az övéket részben te is használod. Na szóval nem értem.
+átlagos Spearman-korrelációjával vetem össze.
+A 24 összehasonlításra Holm-korrekciót alkalmazok.
 
 \section{A kódrészleteken kiértékelt metrikák}
 \label{sec:method:metrics}
 
-Elvben előfordulhat, hogy egy LLM pontszámai az emberekével egyeznek, viszont
-teljesen más szempontok szerint alakulnak ki. %szb: szerintem ez rossz motiváció. A motiváció az inkább sztem az explainable ai jellegű oldalról megközelítendő
-% persze ezt ink. ne említsd, mert nem potnos, de szóval nem az a lényeg, hogy valami hipotetikus esetben amikor egyezés van akkor mégis mi van a háttérben
-% sőt, ha egyezés van, akkor totál esélytelen a mi módszerünkkel bármi következtetést levonni, hisz akkor ugyanazok a korrelációk fognak kijönni az emberekre és LLM-ekre a külön
-% bköző metrikákkal (elvégre emberi = LLM pontszám)
-% szóval azt az ovlasó gondolja, hogy azért tuti nem fognak 100%osan együtt mozogni az emberek és LLMek pontszámai (így rögtön a hipotetikus eset is fura)
-% és na így merül fel a kérdés, hogy na de miért. És erre kísérelsz meg választ adni azáltal, hogy más metrikákkal is megnézed az együttmozgást, hsaonlóságot, korrelációt, miegymást
-A jelen szakasz ezért más nézőpontból közelít a pontszámokhoz: nem az egyezésük
+Az LLM-ek és az emberek pontszámai várhatóan nem fognak tökéletesen együtt mozogni,
+az együttmozgásra vonatkozó mérőszámok pedig megmutatják,
+mennyire térnek el egymástól. Azt azonban, hogy ez az eltérés miből fakad,
+ezekből a mérőszámokból nem lehet megállapítani.
+Ez a szakasz ezért más nézőpontból közelít a pontszámokhoz: nem az egyezésük
 mértékére kérdez rá, hanem arra, hogy milyen kódtulajdonságokkal mozognak
 együtt. Kódmetrikán a forráskód olyan mérhető tulajdonságát értem, mint a sorok
 hossza, a beágyazás mélysége vagy az elnevezések kifejezősége. A negyedik
 kutatási kérdés ehhez a gondolatmenethez kapcsolódik:
 
-\textbf{RQ4:} \textit{Milyen mérhető kódtulajdonságokkal %szb: nem kell h mérhető, ha nem lenne mérhető, akkor nem is jönne szóba
-mozognak együtt az LLM-ek és az emberek pontszámai, és e tekintetben mennyire
-hasonlítanak egymáshoz?} %szb: utolsó tagmondat nem kell sztem
+\textbf{RQ4:} \textit{Milyen kódtulajdonságokkal
+mozognak együtt az LLM-ek és az emberek pontszámai?}
 
 Ennek érdekében minden kódrészletre különböző kódmetrikákat számolok. A metrikák
-egy részét képlettel, algoritmikusan lehet kiszámítani. A fennmaradó metrikákat,
-amelyeket determinisztikus módon nem lehet meghatározni, %szb: ezeket
-LLM-ek pontozzák. Ezután metrikánként megvizsgálom, hogy az emberek
-pontszámaival és az egyes modellváltozatok pontszámaival mennyire mozog együtt.
-Ha mindkét fél pontszámaival ugyanazon metrikák hasonló erősséggel mozognak
-együtt, akkor az LLM-ek és az emberek pontszámai hasonló kódtulajdonságokkal
-járnak együtt. %szb: ezt az utolsó mondatot picit úgy írod, mintha ez lenne majd a fő takeaway. Én talán inkább kérdésként 
-% vetném fel, hogy vajon ugyanazon metrikákkal járnak-e együtt
-% vagy sőt, esetleg metább irányba mehetnél: 
-% abból, hogy megvizsgáljuk, milyen metrikákkal mozognak együtt az llm és emberi értékeléseket, arra következtethetünk, hogy
-% milyen szempontok alapján hozzák hogy az LLMek és emberek az értékelésüket. Sőt, inkább erre az utolsó meta kérdésre váltanám az RQ4-et:
-% milyen szempontok alapján hozzák hogy az LLMek és emberek az értékelésüket? - persze picit talán szebben. És akkor erre a kérdésre úgy adsz 
-% közelítő/becslő választ, hogy kódmetrikákat számolsz és korrelációt nézel.
+egy részét képlettel, algoritmikusan lehet kiszámítani. A fennmaradó metrikákat
+nem lehet determinisztikus módon meghatározni, ezeket LLM-ek pontozzák.
+Ezután metrikánként kiszámolom, mennyire mozognak együtt az egyes metrikák az emberek,
+illetve a modellváltozatok pontszámaival. A két eredmény összehasonlításából pedig kiderül,
+hogy az LLM-ek és az emberek pontszámai ugyanazokkal a metrikákkal
+mozognak-e együtt.
 
 \subsection{A vizsgált kódmetrikák}
 
@@ -1118,9 +1056,8 @@ szempontok, és megbízható képlet nem áll rendelkezésre a kiszámolásukhoz
 (\ref{tab:method:llmmetrics}.~táblázat). Minden metrika 0 és 100 közötti egész
 pontszámot kap. A prompt metrikánként megadja, hogy a magasabb érték jobb vagy
 rosszabb olvashatóságot jelez. Egyetlen promptban az LLM egy kódrészlet mind a
-tizenegy metrikáját pontozza. A prompt teljes szövege az
-\ref{app:prompts}.~függelékben olvasható. A metrikák és a pontszámok kapcsolatát
-rangkorrelációval mérem.
+tizenegy metrikáját pontozza.
+A prompt teljes szövege az \ref{app:prompts}.~függelékben olvasható.
 
 % LLM METRIKA TÁBLÁZAT
 \begin{table}[htb]
@@ -1196,13 +1133,9 @@ rangkorrelációval mérem.
 	\label{tab:method:llmmetrics}
 \end{table}
 
-%szb: az, hogy a magasabb érték jobb vagy sem, nem kell feltüntetned sztem. 
-% egyfelől Várhatóen ez úgyis kiderül ez a korreláció előjeléből
-% másfelől ezek javarét magától értetődőek
-
 A képlettel számolt és az LLM-ekkel pontozott metrikák eltérő előnyökkel és
 hátrányokkal járnak. A képlettel számolt metrikák csak a forráskód szövegének
-felszínét tudják mérni, az LLM-ek viszont a kód jelentését is figyelembe tudják %szb: ide theetnéd, hogy ideális esetben
+felszínét tudják mérni, az LLM-ek viszont ideális esetben a kód jelentését is figyelembe tudják
 venni. Jó példa erre a megjegyzések és a kód összhangja. Scalabrino és
 munkatársai a megjegyzések és az azonosítók közös szavait számolják, ezért egy
 elavult megjegyzés is magas értéket kaphat, ha sok közös szót tartalmaz a kóddal
@@ -1255,43 +1188,29 @@ húzódik, ha a metrika valójában fontos. Az ilyen metrika alacsony rangsorhel
 hogy nincs hatása.
 
 \subsection{A metrikák és a pontszámok kapcsolatának elemzése}
-%szb: nem minden, de sokminden sztem ebben a subsectionben kicsit túlbeszélt, túltolt. 
-% Hasonló dolgokat mondasz, mint fentebb, így szerintem nyugodtan lehetne rövidíteni.
-% Pl. azt már leírtad, hogy spearman korreláció hogy működik, meg azt is, hogy a p értkl
-% et bootstrappel becsled, stb. Elég csak a lényegre fókuszálni, és segítene, ha rövidebb lenne
 
 A metrikák és a pontszámok kapcsolatát (RQ4) szintén Spearman-korrelációval
-mérem. Minden metrikára kiszámolom, mennyire mozog együtt a metrika értéke az
-emberek, illetve az egyes modellváltozatok pontszámaival, azokon a
-kódrészleteken, amelyekhez mindkét érték rendelkezésre áll. Egy modellváltozat
-négy futásának (a négy promptolási stratégiának) a korrelációit egyetlen értékké
-vonom össze. Mivel a korrelációk értékei nem egyenletesen oszlanak el a $-1$ és
+mérem, azokon a kódrészleteken, amelyekhez mindkét érték rendelkezésre áll.
+Egy modellváltozat négy futásának korrelációit egyetlen értékké vonom össze.
+Mivel a korrelációk értékei nem egyenletesen oszlanak el a $-1$ és
 $+1$ közötti skálán (a 0,90 és a 0,95 közötti eltérés jóval nagyobb különbséget
 jelez, mint a 0,10 és a 0,15 közötti), ezért átlagolás előtt a Fisher-féle
 $z$-transzformációval egyenletesebb skálára transzformálom őket, majd az így
 kapott átlagot visszaalakítom korrelációvá. Ugyanígy járok el valamennyi
 modellváltozat korrelációjának összevonásakor is. A metrikákat ezután aszerint
-rangsorolom, hogy milyen erősen mozognak együtt a pontszámokkal, vagyis a
-korreláció abszolút értéke szerint. Az együttmozgás irányát a korreláció előjele
-mutatja meg: a pozitív előjel azt jelenti, hogy a metrika magasabb értéke
-olvashatóbb kóddal jár együtt, a negatív pedig azt, hogy kevésbé olvashatóval. A
-metrikák helyezésére bootstrap konfidenciaintervallumot számolok, amely
-megmutatja, mennyire biztos egy metrika helye a rangsorban.
+rangsorolom, hogy milyen erősen mozognak együtt a pontszámokkal.
+Az együttmozgás irányát a korreláció előjele mutatja meg.
+A metrikák helyezésére bootstrap konfidenciaintervallumot számolok.
 
 A korrelációkon többféle összehasonlítást is elvégzek. A metrikapárok esetében
 azt vizsgálom, hogy valamelyik szignifikánsan erősebben mozog-e együtt a
 pontszámokkal, mint egy másik. Metrikánként azt is megnézem, hogy egy
 modellváltozat pontszámai erősebben vagy gyengébben mozognak-e együtt az adott
-metrikával, mint az emberek pontszámai. Ez az összehasonlítás a korrelációk
-értékét hasonlítja össze, és így azt is megmutatja, ha a modellváltozat és az
-emberek pontszámai ugyanazzal a metrikával eltérő erősséggel mozognak együtt. A
-p-értékeket mindkét esetben a bootstrap eljárással becsülöm, és mivel egyszerre
-sok összehasonlítás történik, ezért Holm-korrekciót alkalmazok. Azt, hogy egy
+metrikával, mint az emberek pontszámai.
+Ehhez a sok összehasonlítás miatt Holm-korrekciót alkalmazok. Azt, hogy egy
 modellváltozat és az emberek hasonló sorrendben követik-e a metrikákat, a két
-rangsor Spearman-korrelációjával mérem. Ez a mérőszám csak a sorrendet nézi, a
-korrelációk értékét nem, ezért két rangsor akkor is azonos lehet, ha az értékek
-nagyon eltérnek. Az értékek eltérését az előző, metrikánkénti összehasonlítás
-mutatja meg. Külön vizsgálom azt is, hogy egy modellváltozat olvashatósági
+rangsor Spearman-korrelációjával mérem.
+Külön vizsgálom azt is, hogy egy modellváltozat olvashatósági
 pontszámai mennyire követik az ugyanazon modell ugyanazzal a kvantálással adott
 metrikapontszámait (önkonzisztencia).
 
@@ -1302,10 +1221,7 @@ nagyobb a Halstead-térfogata, több benne az elágazás, és mélyebb a beágya
 Egy metrika ezért akkor is korrelálhat a pontszámokkal, ha valójában egy másik,
 vele együtt mozgó tulajdonság számít. Az eredményeket ennek megfelelően úgy
 fogalmazom meg, hogy a pontszám együtt mozog egy metrikával, és nem úgy, hogy az
-értékelő azt veszi figyelembe. A rangsorban egymáshoz közeli metrikák gyakran
-nem különböznek szignifikánsan. Ennek oka, hogy egy rangsorban nagyon sok
-metrikapárt hasonlítok össze, és a Holm-korrekció ilyenkor szigorúbbá teszi a
-küszöböt, ezért csak a nagy különbségek bizonyulnak szignifikánsnak.
+értékelő azt veszi figyelembe.
 
 \cleardoublepage
 
