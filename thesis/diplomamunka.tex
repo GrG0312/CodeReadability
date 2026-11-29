@@ -372,8 +372,8 @@ osztályozásánál. Az így kapott 210 kódrészleten a modell 83,8\%-os pontos
 ért el, ami a korábbi modellek közölt eredményeihez képest 2,4-17,2\%-os
 javulást jelent \cite{mi2018improving}.
 
-Qing Mi, az előző modell első szerzője, új társszerzők bevonásával egy későbbi %szb: inkább: Szintén Mi nevéhez fűződik ... - az mindegy, hogy más társszerzők vnanak
-munkájában vizuális és szemantikai szempontokkal bővítette ki a szerkezeti
+Szintén Mi nevéhez fűződik egy 2022-es munka, melyben a szerzők
+vizuális és szemantikai szempontokkal bővítették ki a szerkezeti
 jellemzőkre épülő mélytanulásos osztályozást. A kódrészletből háromféle
 bemenetet állítottak elő: egy képként kezelt színes mátrixot, egy tokensorozatot
 és egy karaktermátrixot. Ezek rendre a kód vizuális megjelenését, jelentését,
@@ -381,66 +381,6 @@ illetve szerkezetét hordozzák. A három bemenetet egy hibrid modell dolgozza f
 amely több neurálisháló-típust (BERT, CNN, BiLSTM) egyesít, a kinyert jellemzők
 alapján pedig egy osztályozó hozza meg a döntést. A modell átlagosan 85,3\%-os
 pontosságot ért el, amivel minden korábbi modellt felülmúl \cite{mi2022towards}.
-
-A \ref{tab:related:models}. táblázat a bemutatott modelleket foglalja össze. %szb: biztos, hogy itt a helye az összefoglalásnak? Ezután még vannak az LLMek is pl
-% vagy azok szándékosan nem kerültek bele az összehasonlításba? miért?
-Bár a különböző olvashatósági modellek szerzői eltérő módon értékelték ki
-munkájukat, a közölt eredmények közvetlenül nem vethetők össze egymással. A
-modelleket ugyanis ugyanazokon az adathalmazokon tanították és értékelték ki, a
-pontosság és az AUC pedig bináris címkékre vonatkozik. Mi és munkatársai 2018-as
-modellje csak a humán pontszám szerinti szélső negyedeket osztályozta, ami a
-teljes adathalmaz osztályozásánál könnyebb feladat. Folytonos pontszámon alapuló
-korrelációt csak Buse és Weimer (0,71), valamint Dorn (0,724) közöl, és mind a
-kettő a saját adathalmazán mért érték. Mivel a dolgozat fő mérőszáma is a
-korreláció, így igyekeztem minél több munkánál ugyanezt a mérőszámot megadni a
-táblázatban, ez azonban csak két munkánál volt lehetséges. A táblázat azonban
-így is hasznos áttekintést ad, mert megmutatja, hogy az egyes modellek milyen
-módszert, adatot és mérőszámot használtak.
-
-\begin{table}[htb]
-	\centering
-	\small
-	\begin{tabular}{ | p{0.20\textwidth} | p{0.26\textwidth} | p{0.18\textwidth} | p{0.22\textwidth} | }
-		\hline
-		\textbf{Munka} &
-		\textbf{Módszer} &
-		\textbf{Adat} &
-		\textbf{Közölt eredmény} \\
-		\hline \hline
-		Buse és Weimer \cite{buse2008metric,buse2010learning} &
-		25 soronkénti jellemző és Weka-osztályozók alkalmazása &
-		100 Java-részlet 120 hallgató értékelésével &
-		A legjobb osztályozók esetén 75--80\% pontosság, valamint $\rho = 0{,}71$-es modell-átlag \\
-		\hline
-		Posnett és mtsai \cite{posnett2011simpler} &
-		3 jellemző alkalmazása &
-		100 kódrészlet (lásd Buse és Weimer) &
-		A Buse-modellnél szignifikánsan jobb ROC, F-mérték és találati arány \\
-		\hline
-		Dorn \cite{dorn2012general} &
-		Szerkezeti, vizuális és nyelvi jellemzők &
-		360 kódrészlet, 3 nyelv, 5468 értékelő &
-		$\rho = 0{,}724$ a humán átlaggal \\
-		\hline
-		Scalabrino és mtsai \cite{scalabrino2018comprehensive} &
-		Szerkezeti, vizuális valamint szöveges jellemzők &
-		660 kódrészlet &
-		84,4\% súlyozott pontosság és 0,867-es AUC \\
-		\hline
-		Mi és mtsai (2018) \cite{mi2018improving} &
-		Három konvolúciós neurális háló együttese &
-		210 Java kódrészlet az adathalmazok szélső negyedeiből &
-		83,8\% pontosság és 83,5\% F-mérték \\
-		\hline
-		Mi és mtsai (2022) \cite{mi2022towards} &
-		Hibrid neurális háló &
-		A három adathalmaz kódrészletei bináris címkékkel &
-		85,3\% átlagos pontosság \\
-		\hline
-	\end{tabular}
-	\caption[Az olvashatósági modellek összefoglalása]{Az olvashatósági modellek összefoglalása.}
-	\label{tab:related:models}
-\end{table}
 
 Sergeyuk és munkatársai azt vizsgálták, hogy
 mennyire egyezik Posnett, Dorn, Scalabrino, valamint Mi és munkatársai 2022-es
@@ -517,6 +457,83 @@ közötti méretben. Azoknál a programoknál, amelyeket sikeresen magyaráztak,
 Posnett-féle olvashatósági pontszám hat modellből öt esetében szignifikánsan
 magasabb volt, a sikerrel pedig leginkább a sorhossz, a Halstead-térfogat és az
 entrópia mozgott együtt \cite{szalontai2025readability}.
+
+A \ref{tab:related:models}.~táblázat a bemutatott olvashatósági modelleket, azok
+újraértékelését és a CoReEval benchmarkot foglalja össze.
+A tanított modellek közölt eredményei többnyire bináris címkék osztályozására vonatkoznak,
+és a
+pontosságuk 75 és 85\% között van. Buse és Weimer legjobb osztályozói 75-80\%-os
+pontosságot értek el, Posnett és munkatársai modellje pedig ugyanezen az
+adathalmazon ennél is jobban teljesített. Scalabrino és munkatársai egyesített
+modellje a három adathalmaz 660 kódrészletén 84,4\%-os pontosságot ért el, Mi és
+munkatársai 2022-es modellje pedig átlagosan 85,3\%-ot. Mi és munkatársai 2018-as
+modelljének 83,8\%-os pontossága csak a szélső negyedek osztályozására vonatkozik.
+Ez a teljes adathalmaz osztályozásánál könnyebb feladat, ezért az érték nem
+vethető össze a többivel. Folytonos pontszámon alapuló korrelációt a tanított
+modellek közül csak Buse és Weimer (0,71), valamint Dorn (0,724) közöl. Mindkét
+érték azon az adathalmazon született, amelyen a modellt tanították. A Buse-modell
+korrelációja ezzel szemben a Dorn-féle adathalmazon mindössze 0,309 volt. A
+modellek tehát új kódon valószínűleg gyengébben teljesítenek, mint a saját
+adathalmazukon. Sergeyuk és munkatársai a tanításhoz nem használt kódrészleteken
+mérték újra a modelleket. Ott csak a Scalabrino-féle modell ért el mérsékelt
+egyezést (a Matthews-féle korrelációs együttható 0,325), a többi modellé nulla
+körül maradt. A CoReEval eredményei szerint Java-kódon az LLM-ek korrelációja
+(0,25) közel azonos a Scalabrino-féle modellével (0,27).
+
+\begin{table}[htb]
+	\centering
+	\small
+	\begin{tabular}{ | p{0.20\textwidth} | p{0.26\textwidth} | p{0.18\textwidth} | p{0.22\textwidth} | }
+		\hline
+		\textbf{Munka} &
+		\textbf{Módszer} &
+		\textbf{Adat} &
+		\textbf{Közölt eredmény} \\
+		\hline \hline
+		Buse és Weimer \cite{buse2008metric,buse2010learning} &
+		25 soronkénti jellemző és Weka-osztályozók alkalmazása &
+		100 Java-részlet 120 hallgató értékelésével &
+		A legjobb osztályozók esetén 75--80\% pontosság, valamint $\rho = 0{,}71$-es modell-átlag \\
+		\hline
+		Posnett és mtsai \cite{posnett2011simpler} &
+		3 jellemző alkalmazása &
+		100 kódrészlet (lásd Buse és Weimer) &
+		A Buse-modellnél szignifikánsan jobb ROC, F-mérték és találati arány \\
+		\hline
+		Dorn \cite{dorn2012general} &
+		Szerkezeti, vizuális és nyelvi jellemzők &
+		360 kódrészlet, 3 nyelv, 5468 értékelő &
+		$\rho = 0{,}724$ a humán átlaggal \\
+		\hline
+		Scalabrino és mtsai \cite{scalabrino2018comprehensive} &
+		Szerkezeti, vizuális valamint szöveges jellemzők &
+		660 kódrészlet &
+		84,4\% súlyozott pontosság és 0,867-es AUC \\
+		\hline
+		Mi és mtsai (2018) \cite{mi2018improving} &
+		Három konvolúciós neurális háló együttese &
+		210 Java kódrészlet az adathalmazok szélső negyedeiből &
+		83,8\% pontosság és 83,5\% F-mérték \\
+		\hline
+		Mi és mtsai (2022) \cite{mi2022towards} &
+		Hibrid neurális háló &
+		A három adathalmaz kódrészletei bináris címkékkel &
+		85,3\% átlagos pontosság \\
+		\hline \hline
+		Sergeyuk és mtsai \cite{sergeyuk2024reassessing} &
+		Négy korábbi modell újraértékelése ismeretlen kódon &
+		120 generált Java-kódrészlet, 390 fejlesztő értékelésével &
+		Matthews-együttható: 0,325 a Scalabrino-féle modellnél, a többinél 0 körül \\
+		\hline
+		Ouédraogo és mtsai (CoReEval) \cite{ouedraogo2025coreeval} &
+		10 LLM, 4 promptolási stratégia &
+		656 kódrészlet a három adathalmazból, 3 nyelven &
+		Java-kódon $\rho = 0{,}25$ (Scalabrino-féle modell: 0,27), Python- és CUDA-kódon 0 körül \\
+		\hline
+	\end{tabular}
+	\caption[Az olvashatósági modellek összefoglalása]{Az olvashatósági modellek összefoglalása.}
+	\label{tab:related:models}
+\end{table}
 
 \cleardoublepage
 

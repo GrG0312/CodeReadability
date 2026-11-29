@@ -47,16 +47,17 @@ namespace CodeReadabilityLib.Statistics
 
             for (int i = 0; i < reference.Count; i++)
             {
+                roundedReference[i] = (int)Math.Round(reference[i]);
+                roundedPredicted[i] = (int)Math.Round(predicted[i]);
+
                 // Reference scores are usually means of several raters (3.89, 4.22, ...), so
-                // a match is an answer less than one point away. This is the definition the
-                // distance buckets have always used, and existing reports depend on it.
-                if (Math.Abs(reference[i] - predicted[i]) < 1)
+                // a match is an answer equal to the mean rounded to the nearest integer, halves
+                // rounded up. "Less than one point away" would accept two integers around almost
+                // every non-integer mean (3 and 4 for 3.99).
+                if ((int)Math.Round(reference[i], MidpointRounding.AwayFromZero) == roundedPredicted[i])
                 {
                     exact++;
                 }
-
-                roundedReference[i] = (int)Math.Round(reference[i]);
-                roundedPredicted[i] = (int)Math.Round(predicted[i]);
             }
 
             return new AgreementSnapshot(

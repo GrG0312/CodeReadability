@@ -69,7 +69,7 @@ namespace CodeReadabilityLib.Analysis.RunAgreement
         public double? MeanAbsoluteError { get; init; }
 
         /// <summary>
-        /// The percentage of answers less than one point away from the reference score.
+        /// The percentage of answers equal to the reference score rounded to the nearest integer.
         /// </summary>
         [JsonPropertyName("exactMatchRate")]
         public double? ExactMatchRate { get; init; }
