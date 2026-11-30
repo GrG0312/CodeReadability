@@ -1874,6 +1874,9 @@ A Gemma-4 család gondolkodó módú változatai ezzel szemben magasabbra pontoz
 Az ilyen eltolás a kódrészletek sorrendjén nem változtat, ezért a korrelációkat nem befolyásolja,
 a MAE-t és a pontos egyezést viszont ezzel szemben rontja.
 Az eltolás iránya ráadásul nem egységes, hanem modellcsaládonként és gondolkodási módonként is eltér.
+A CoReEval szerzői az LLM-eket az embereknél optimistábbnak találták~\cite{ouedraogo2025coreeval},
+a vizsgált modellváltozatok esetében ez azonban nem általános jelenség,
+mivel a Qwen3.5 család például szigorúbb az embereknél.
 Ennek egy lehetséges magyarázata az, hogy az emberek és az LLM-ek eltérő helyzetben adják a pontszámot.
 Az emberi értékelők egy alkalommal több kódrészletet pontoztak,
 így pontszámaikat befolyásolhatta a többi kódrészlet (\ref{sec:related:models}.~szakasz).
@@ -1946,11 +1949,20 @@ A 16 párból 14-ben a nagyobb modell korrelációja bizonyul magasabbnak
 A különbség ugyanakkor csekély, ezért csupán két pár esetében szignifikáns.
 A Gemma-4 családban a javulás túlnyomó része az E4B és a 12B modell között jelentkezik (átlagosan $+0{,}056$),
 míg a 12B és a 31B modell között már csak $+0{,}010$ a növekedés (\ref{fig:results:size}.~ábra).
-Egy lehetséges magyarázat erre, hogy a korreláció felső határát az emberi átlagpontszámok megbízhatósága is korlátozza,
-ezért egy bizonyos méret felett a nagyobb modell már alig javíthat az egyezésen.
+Ennek egy lehetséges magyarázata, hogy a korreláció felső határát az emberi átlagpontszámok is korlátozzák,
+mivel minden átlagpontszám véges számú értékelő ítéletéből áll.
+Ezekben az ítéletekben az egyéni ízlésből fakadó eltérések is benne vannak (\ref{sec:related:models:buse}.~szakasz),
+és ez különösen ott számít, ahol kevés értékelő pontozott (a Scalabrino-féle kódrészleteknél például csak kilenc értékelő volt).
+Ezt a véletlenszerű részt egyetlen modell sem tudja előre jelezni,
+ezért egy bizonyos szint felett a nagyobb modell már alig tud javítani az egyezésen.
 A Qwen3.5 családban egyetlen negatív érték ($-0{,}076$) fordul elő,
 mégpedig a négybites, gondolkodó módú párnál,
 ahol mindkét modellváltozat válaszainak egy része csonkult.
+Mivel a Qwen3.8 27B modell ugyanannak a fejlesztőnek egy újabb generációjához tartozik,
+ezért a méret tengelyén nem kap párt.
+Mind a négy változata magasabb korrelációt ér el, mint a Qwen3.5 9B modellé
+(\ref{fig:results:size}.~ábra).
+Ez összhangban van a méret hatásával, bár ebben az újabb generáció fejlesztései is szerepet játszhatnak.
 Mivel csak két családban szerepel több méret, ezért nem állítható biztosan,
 hogy a nagyobb modellek más modellcsaládokban is jobban rangsorolnak,
 az irány azonban mindkét vizsgált családban megegyezik.
@@ -1986,6 +1998,13 @@ A részletes értékelési szempontokat tartalmazó \textit{zero-shot-detailed} 
 átlagosan nem teljesít jobban az egyszerű \textit{zero-shot} promptnál (0,390 és 0,387).
 Ennek oka lehet, hogy a részletes szempontok nélkül is a modellek pontszámai erősen együtt mozognak azokkal a tulajdonságokkal,
 amelyeket a prompt felsorol (\ref{sec:discussion:rq4}.~szakasz).
+Ez összhangban van a CoReEval eredményével, ahol a fejlesztői szempontokat felsoroló promptok sem
+javították az egyezést~\cite{ouedraogo2025coreeval}.
+A CoReEval esetében a legkisebb átlagos eltérést a legegyszerűbb, \textit{zero-shot} prompt adta.
+A vizsgált modellváltozatoknál ezzel szemben minden modellcsaládban és gondolkodási módban olyan
+stratégia adta a legkisebb eltérést, amely a skálához viszonyítási pontot ad: vagy a pontozási
+szintek leírása (\textit{zero-shot-detailed}), vagy példák (\textit{few-shot})
+(\ref{tab:app:errors}.~függeléktáblázat).
 Modellváltozaton belül a 144 stratégiapárból mindössze 5 esetében akad kimutatható különbség,
 összesen 4 modellváltozatnál, amelyek közül 3 négybites.
 A legnagyobb modelleknél (Gemma-4 31B, Qwen3.8 27B) egyetlen ilyen különbség sem fordul elő.
@@ -2013,11 +2032,12 @@ A 24 modellváltozat közül 13 korrelációja magasabb a Scalabrino-féle model
 a Holm-korrekció után azonban egyik különbség sem szignifikáns (\ref{tab:results:agreement}.~táblázat).
 A 13 modellváltozat közül 12 a Gemma-4 12B, a Gemma-4 31B és a Qwen3.8 27B modellhez tartozik.
 A tizenharmadik a Qwen3.5 4B négybites, gondolkodó módú változata,
-azonban ezt csak 63 kódrészleten lehetett összehasonlítani,
-mert a többi legalább egy futásában nem kapott pontszámot.
-A legjobb modellváltozatok tehát azonos szinten rangsorolnak,
+azonban ezt csak 63 kódrészleten lehetett összehasonlítani, mert a többi legalább egy futásában nem kapott pontszámot.
+A legjobb modellváltozatok (a 12B-s és 31B-s Gemma-4 modellek és a Qwen3.8 modell) tehát azonos szinten rangsorolnak,
 a leggyengébbek viszont elmaradnak a Scalabrino-féle modelltől,
 bár ez az elmaradás nem szignifikáns.
+Ez összhangban van a méret és a modellcsalád hatásával
+(\ref{sec:discussion:rq1}. és \ref{sec:discussion:rq2}.~szakasz).
 
 Az összehasonlítás során tekintettel kell lenni arra,
 hogy a két fél nem azonos feltételek mellett működik.
@@ -2025,27 +2045,29 @@ A szerzők beszámolója szerint a Scalabrino-féle modell tanítóadata a Buse-
 a Dorn- és a Scalabrino-féle adathalmaz volt~\cite{scalabrino2018comprehensive},
 így valószínűsíthető, hogy a modell azoknak a kódrészleteknek a címkéit is látta,
 amelyeken itt az összehasonlítást végzem.
-A vizsgált LLM-ek ehhez képest nem kaptak tanítást ezeken az adatokon,
-mégis elérik a legjobb modellváltozatok a Scalabrino-féle modell szintjét.
-Ez arra utal, hogy az LLM-ek olvashatósági tanítóadat nélkül is versenyképesek a jellemzőalapú megoldással.
+A vizsgált LLM-eket ezzel szemben nem tanították kifejezetten olvashatóság értékelésére,
+viszont a nyilvános kódrészletek a tanítóadatukba bekerülhettek (\ref{sec:discussion:validity}.~szakasz).
+A legjobb modellváltozatok az olvashatóságra való tanítás nélkül is elérik a Scalabrino-féle modell szintjét.
+Ez arra utal, hogy az LLM-ek kifejezetten erre szolgáló tanítás nélkül is versenyképesek a jellemzőalapú megoldással.
 
 Forrás-adathalmazonként vegyes képet kapunk (\ref{tab:results:sources}.~táblázat).
 A Buse- és a Scalabrino-féle kódrészleteken a Scalabrino-féle modell
 mind a 24 modellváltozatnál jobb rangsort ad (a korrelációs értékei rendre 0,616 és 0,610).
 A Dorn-féle kódrészleteken ezzel szemben 16 modellváltozat korrelációja magasabb,
 és a modellváltozatok mediánja (0,535) a Scalabrino-féle modell 0,490-es értékét is meghaladja.
-A modellváltozatok a legrövidebb, átlagosan 7,7 soros Buse-féle
-kódrészleteken teljesítenek a leggyengébben (medián 0,279, \ref{sec:method:dataset}.~szakasz).
-Elképzelhető, hogy a rövid kódrészletek kevesebb támpontot nyújtanak az LLM-eknek,
-ezt azonban az eredmények alapján nem lehet biztosan kijelenteni.
+A modellváltozatok a legrövidebb, átlagosan 7,7 soros Buse-féle kódrészleteken teljesítenek a
+leggyengébben (medián 0,279), a legjobban pedig a Dorn-féle kódrészleteken,
+amelyeket kódrészletenként átlagosan mintegy 214 értékelő pontozott (\ref{tab:method:dataset}.~táblázat).
+Ez összhangban van azzal a feltevéssel, hogy a rövid kódrészletek kevesebb támpontot nyújtanak az LLM-eknek,
+a sok értékelőből képzett átlag pedig megbízhatóbb viszonyítási alapot ad (\ref{sec:discussion:rq2}.~szakasz),
+három forrásból viszont ez nem dönthető el biztosan.
 
 A többi korábbi modellel számszerű összevetés nem lehetséges,
 mivel azok eredményeit más adathalmazokon vagy bináris címkékre tették közzé.
 Viszonyítási pontként mégis hasznosak.
-Buse és Weimer adatain egy átlagos emberi értékelő 0,55-ös korrelációt mutatott a csoportátlaggal,
-modelljük pedig 0,71-et~\cite{buse2010learning}.
+Buse és Weimer modellje saját adatain 0,71-es korrelációt ért el~\cite{buse2010learning}.
 Ugyanezen a 100 kódrészleten a vizsgált modellváltozatok legfeljebb 0,435-öt értek el,
-így gyengébben egyeznek a csoportátlaggal, mint egy átlagos emberi értékelő.
+így az átlagos emberi értékelő 0,55-ös egyezését sem érik el (\ref{sec:discussion:rq1}.~szakasz).
 Dorn modellje saját adathalmazán 0,724-es korrelációt ért el~\cite{dorn2012general}.
 Mindkét magas érték olyan adathalmazon született, amelyet a modell tanítására is használtak,
 ezért tanítás nélküli LLM eredményével nem vethetők össze.
@@ -2059,16 +2081,10 @@ Azt, hogy az LLM-ek ebben jobbak-e, a vizsgált adathalmaz alapján nem lehet el
 A CoReEval-vizsgálatban az LLM-ek Java-kódon 0,25-ös korrelációt értek el,
 a Scalabrino-féle modell pedig 0,27-est, tehát az LLM-ek
 valamelyest elmaradtak a klasszikus modelltől~\cite{ouedraogo2025coreeval}.
-Saját eredményeim alapján a legjobb modellváltozatok hozzák ezt a szintet.
+Saját eredményeim alapján a vizsgált modellváltozatok ennél jóval magasabb korrelációt értek el,
+és a legjobbak a Scalabrino-féle modell szintjét is elérik.
 A két eredmény mégsem vethető össze közvetlenül, a CoReEval értéke ugyanis
 nem egy konkrét modellre és beállításra vonatkozik, hanem a szerzők összesített értéke.
-A CoReEval szerzői az LLM-eket az embereknél optimistábbnak találták,
-a vizsgált modellváltozatok esetében ez azonban nem általános jelenség,
-a Qwen3.5 család például pont, hogy szigorúbb az embereknél (\ref{sec:discussion:rq1}.~szakasz).
-A CoReEval esetében a legkisebb átlagos eltérést a legegyszerűbb, \textit{zero-shot} prompt adta.
-A vizsgált modellváltozatoknál a legkisebb eltérést modellcsaládonként és gondolkodási módonként más stratégia adja
-(\ref{tab:app:errors}.~függeléktáblázat),
-a rangsoroláson pedig a részletesebb promptok sem javítottak jelentősen (\ref{sec:discussion:rq2}.~szakasz).
 
 Az RQ3-ra adott válasz röviden a következőképpen összegezhető:
 a legjobb vizsgált modellváltozatok olvashatósági tanítás nélkül is
@@ -2084,7 +2100,7 @@ a \ref{sec:discussion:rq4}.~szakaszban tárgyalom.
 \section{A pontszámokkal együtt mozgó kódtulajdonságok}
 \label{sec:discussion:rq4}
 
-A modellváltozatok és az emberek pontszámai javarészt % HAHA érted Java ikszdé (bocs)
+A modellváltozatok és az emberek pontszámai javarészt
 ugyanazokkal a kódtulajdonságokkal járnak együtt.
 Az összesített rangsor hasonlósága 0,830, modellváltozatonként pedig 0,750 és 0,826 közé esik (\ref{sec:results:metrics}.~szakasz).
 Az első helyen mindkét oldalon az átfogó érthetőség áll,
@@ -2110,7 +2126,7 @@ A legszembetűnőbb eltérés két algoritmikus metrika esetében mutatkozik, am
 Az emberek pontszámai hosszabb sorok és hosszabb azonosítók esetén csökkennek ($-0{,}241$ és $-0{,}137$),
 míg a modellváltozatok pontszámai ugyanezekkel a tulajdonságokkal enyhén emelkednek ($+0{,}107$ és $+0{,}111$).
 Az átlagos sorhossz korrelációja mind a 24, az átlagos azonosítóhosszé 22 modellváltozatnál kimutathatóan eltér az emberekétől.
-Felmerülhet, hogy a modellváltozatok a hosszabb, beszédesebb neveket
+Egy lehetséges magyarázat, hogy a modellváltozatok a beszédesebb neveket
 és a kifejtettebb sorokat ítélik inkább érthetőnek,
 az emberek számára pedig a hosszú sorok nehezebben olvashatók.
 A Halstead-térfogattal nyolc modellváltozat gyengébben mozog együtt, mint az emberek.
@@ -2152,6 +2168,10 @@ a megjegyzések, az elnevezések, a behúzás és a szerkezet~\cite{ouedraogo202
 Ezek közül az elnevezésekre és a megjegyzésekre vonatkozó metrikákkal
 szorosan együtt mozognak a vizsgált modellváltozatok pontszámai,
 a behúzás következetességével viszont csak gyengén ($+0{,}118$).
+Ez arra utalhat, hogy nem feltétlenül esik egybe amit az LLM-ek az indoklásukban megemlítenek
+és ami szerint pontszámuk ténylegesen változik.
+A gyenge együttmozgást ugyanakkor az is okozhatja,
+hogy a kódrészletek behúzása csak minimálisan tér el egymástól.
 
 Az RQ4-re adott válasz röviden így összegezhető:
 az emberek és a vizsgált LLM-ek pontszámai nagyrészt ugyanazokkal a kódtulajdonságokkal mozognak együtt.
@@ -2161,6 +2181,7 @@ valamint a kód logikai összetettségét erősebben követik.
 A sorhossz és az azonosítóhossz esetében viszont az emberekkel ellentétes irányba mozdulnak el.
 A promptolási stratégiák alig változtatnak azon, hogy az egyes modellváltozatok
 pontszámai melyik metrikákkal mozognak együtt.
+Az LLM-ek indoklásaiban gyakran említett behúzással a pontszámaik ugyanakkor alig mozognak együtt.
 
 \section{Az eredmények érvényességi korlátai}
 \label{sec:discussion:validity}
@@ -2198,7 +2219,8 @@ Két forrás esetében kizárólag hallgatók adtak értékelést.
 Ezen felül az emberi átlagpontszámok annál több egyéni ízlésből fakadó eltérést tartalmaznak,
 minél kevesebb értékelő járult hozzá az átlaghoz (\ref{sec:related:models:buse}.~szakasz).
 Az emberi átlag így forrásonként eltérő mértékben tekinthető megbízható viszonyítási alapnak.
-Ez a megbízhatóság a kilenc értékelő által pontozott Scalabrino-féle kódrészleteken a legkisebb.
+Ez a megbízhatóság a kilenc értékelő által pontozott Scalabrino-féle kódrészleteken a legkisebb
+(\ref{sec:discussion:rq2}. és \ref{sec:discussion:classic}.~szakaszok).
 
 Az eredményeket a mérés körülményei közül több tényező is befolyásolhatja.
 Minden kódrészlet futásonként egyetlen választ kapott.
@@ -2208,7 +2230,7 @@ A rögzített, 4096 tokenes gondolkodási keret a Qwen3.5 családnál számos cs
 Nagyobb keret mellett ezek a modellváltozatok több kódrészletre adhattak volna pontszámot,
 és az eredményeik is eltérhettek volna.
 A gondolkodási módra vonatkozó következtetések ezért erre a keretre érvényesek.
-Ugyanazok a modellek pontozták LLM által értékelt metrikákat,
+Ugyanazok a modellek pontozták az LLM által értékelt metrikákat,
 mint amelyek az olvashatósági pontszámokat is adták.
 A leave-one-out átlagolás ezt csak részben tudja ellensúlyozni (\ref{sec:discussion:rq4}.~szakasz).
 A Scalabrino-féle modellt nem futtattam újra, helyette a CoReEval szerzői által közzétett kimeneteket használtam,
@@ -2276,9 +2298,9 @@ pontozott kódrészleteken ellenőrizni.
 
 A rangsorolás terén nem mutatható ki általános különbség a vizsgált promptolási stratégiák között.
 A vizsgált LLM-eknél a részletes értékelési szempontok vagy mintapéldák megadása sem javította általánosan a rangsorolást.
-Az viszont eltér, hogy melyik stratégia viszi közelebb a pontszámokat az emberekéhez,
-ez a modellcsaládtól és a gondolkodási módtól is függ (\ref{sec:discussion:classic}.~szakasz).
-Ha a pontszám abszolút értéke is számít, az adott modellváltozathoz érdemes megválasztani a stratégiát.
+Amennyiben a pontszámok abszolút értéke is fontos, úgy a vizsgált modellváltozatoknál
+a skálához viszonyítási pontot adó stratégia, azaz a pontozási szintek leírása vagy a példák adták a legkisebb eltérést
+(\ref{sec:discussion:rq2}.~szakasz).
 Olvashatósági tanítás nélkül is a legjobb modellváltozatok rangsorolása
 a Scalabrino-féle modellhez hasonló szintet ért el.
 Ez alapján olyan esetekben is használható lehet akár egy lokálisan futtatott LLM,
@@ -2304,6 +2326,11 @@ A Qwen3.5 család csonkult válaszai miatt érdemes lenne nagyobb gondolkodási 
 A modellméret hatásának általánosításához több olyan modellcsaládra lenne szükség, amelyek több méretben is elérhetők.
 A CoReEval-vizsgálatban az LLM-ek Python- és CUDA-kódon gyakorlatilag nem korreláltak az emberekkel~\cite{ouedraogo2025coreeval},
 ezért más nyelvekre a Java-kódon kapott eredmények csak további vizsgálatok elvégzésével terjeszthetők ki.
+Ha a pontszámok eltolódása abból fakad, hogy az LLM minden kódrészletet magában pontoz (\ref{sec:discussion:rq1}.~szakasz),
+akkor a kódrészletek páronkénti összehasonlítása valószínűleg az LLM-ek ítéleteit közelebb vihetné az emberekéhez.
+A modellek indoklásainak rögzítésével pedig közvetlenül összevethető lenne,
+hogy amit az LLM-ek megemlítenek, egyezik-e azzal, ami szerint a pontszámuk ténylegesen változik
+(\ref{sec:discussion:rq4}.~szakasz).
 
 Továbbfejleszthető egyúttal az emberi viszonyítási alap is.
 Új, még nem publikált kódrészletekkel kizárható lenne, hogy a kódrészletek bekerültek a modellek tanítóadatai közé.
@@ -2347,21 +2374,21 @@ A második kutatási kérdés (RQ2) a modelltulajdonságok és a promptolási st
 A négybites kvantálás vagy a gondolkodó mód egyik pár esetében sem változtatta meg szignifikánsan a korrelációt.
 A modellméret hatásának iránya következetes volt, a 16 párból azonban csak kettőnél bizonyult szignifikánsnak.
 A promptolási stratégiák esetében sem jelentkezett általános különbség a rangsorolásban.
-A gondolkodó mód és a promptolási stratégia hatása a pontszámok értékére modellcsaládonként eltért.
+A gondolkodó mód a pontszámok szintjét tolta el, a legkisebb eltérést pedig minden modellcsaládban
+a skálához viszonyítási pontot adó stratégiák adták.
 
-A harmadik kutatási kérdés (RQ3) célja a korábbi, nem LLM-alapú olvashatósági modellekkel való összevetés volt.
-A 24 modellváltozat közül 13 ugyanazokon a kódrészleteken magasabb korrelációt ért el mint Scalabrino és munkatársainak modellje,
+A harmadik kutatási kérdés (RQ3) célja egy korábbi, nem LLM-alapú olvashatósági modellel való összevetés volt.
+A 24 modellváltozat közül 13 ugyanazokon a kódrészleteken magasabb korrelációt ért el, mint Scalabrino és munkatársainak modellje,
 a különbségek azonban egyik irányban sem bizonyultak szignifikánsnak.
-A betanított, jellemzőalapú modellekhez képest olvashatósági tanítás nélkül is
+A betanított, jellemzőalapú Scalabrino-féle modellhez képest olvashatósági tanítás nélkül is
 hasonló szinten rangsoroltak a legjobban teljesítő modellváltozatok.
-A Buse és Weimer-féle kódrészleteken viszont egyetlen modellváltozat sem érte el azt az egyezést,
-amelyet egy átlagos emberi értékelő a csoportátlaggal mutat.
 
 A negyedik kutatási kérdés (RQ4) arra irányult, hogy mely kódtulajdonságokkal mozognak együtt a pontszámok.
 A modellváltozatok és az emberek pontszámai javarészt ugyanazokkal a kódmetrikákkal mozogtak együtt,
 és mindkét oldalon az átfogó érthetőség korrelációja volt a legmagasabb.
 A kódrészletek jelentésére vonatkozó metrikák többségét a modellváltozatok ugyanakkor erősebben követték, mint az emberek.
 Az átlagos sorhossz és az átlagos azonosítóhossz esetében pedig pontszámaik az emberekével ellentétes irányban mozogtak.
+A CoReEval-vizsgálatban az LLM-ek indoklásaiban gyakran szereplő behúzással ugyanakkor pontszámaik alig mozogtak együtt.
 
 A vizsgálat eredményei alapján a vizsgált LLM-ek elsősorban arra alkalmasak,
 hogy a kódrészletek egymáshoz viszonyított megítélését végeztessük velük,
