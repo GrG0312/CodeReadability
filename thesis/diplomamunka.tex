@@ -61,7 +61,7 @@
 
 Napjainkban a szoftverfejlesztők munkájának jelentős részét a meglévő kód
 megértése és karbantartása teszi ki. Emiatt különösen fontos, hogy egy projekt
-forráskódja olvasható legyen. A kódolvashatóság azonban kevéssé megfogható/definiálható fogalom,
+forráskódja olvasható legyen. A kódolvashatóság azonban kevéssé definiálható fogalom,
 nehezen számszerűsíthető, hiszen megítélése nagymértékben szubjektív: két programozó
 ugyanazt a kódrészletet gyakran egészen eltérően értékeli. Az eltérés eredhet a
 fejlesztők eltérő tapasztalatából,
@@ -74,14 +74,14 @@ Weimer gépi tanulási modellekkel, szintaktikai kódjellemzők alapján próbá
 Java-kódrészletek olvashatóságát \cite{buse2008metric}.
 Erre építve Posnett és munkatársai egy egyszerűbb megközelítést javasoltak,
 amely kifejezőbb mérőszámokra - Halstead-térfogatra és a kód entrópiájára -
-támaszkodva becsli a kódolvashatóságot. \cite{posnett2011simpler}.
+támaszkodva becsli a kódolvashatóságot \cite{posnett2011simpler}.
 Dorn már a kód vizuális megjelenését is figyelembe vette, és ehhez egy nagyobb,
 több programozási nyelvet felölelő (Java, Python, CUDA) adathalmazt használt \cite{dorn2012general}.
 Scalabrino és munkatársai az azonosítók és a megjegyzések szövegéből számolt
 jellemzőkkel egészítették ki a korábbiakat \cite{scalabrino2016improving}, majd
 következő munkájukban ezeket egyetlen átfogó modellben egyesítették
-\cite{scalabrino2018comprehensive}. Egy másik vizsgálatukban viszont azt is
-rávilágítottak arra,
+\cite{scalabrino2018comprehensive}. Egy másik vizsgálatukban viszont arra is
+rávilágítottak,
 hogy ezek a mérőszámok kevéssé tükrözik, hogy a fejlesztők valóban megértik-e a
 kódot \cite{scalabrino2017understandability}.
 
@@ -104,7 +104,7 @@ amelyen az LLM-ek és az emberek pontszámait ugyanazokon az emberi értékelés
 alapuló adathalmazokon, Java, Python és CUDA nyelvű kódrészleteken hasonlították össze.
 Megállapították, hogy az LLM-ek pontszámai csak gyengén korreláltak az emberi értékelésekkel.
 Java-kódon például az LLM-ek nem bizonyultak jobbnak Scalabrino és munkatársai jellemzőalapú modelljénél.
-Emellett az eredményekből az is látszódott, hogy az LLM-ek optimistábbak voltak az embereknél,
+Emellett az eredményekből az is látszott, hogy az LLM-ek optimistábbak voltak az embereknél,
 vagyis gyakrabban ítélték olvashatónak a kódrészleteket.
 A szerzők négy promptolási stratégiát és két értékelői szerepet is
 összevetettek, két kérdést azonban nyitva hagytak. A legtöbb modellcsaládból
@@ -139,8 +139,8 @@ gondolkodással, illetve gondolkodás nélkül történő futtatása. E párok
 Munkám során arra a kérdésre is megkísérlek választ adni,
 hogy a modellek és az emberek hasonló szempontok alapján
 pontoznak-e. Ennek érdekében minden kódrészletre kódmetrikákat számolok, amelyek
-egy része algoritmikusan meghatározható (például sorhossz, beágyazás mélysége)
-más részüket pedig LLM-ek pontozzák, (elnevezések kifejezősége).
+egy része algoritmikusan meghatározható (például sorhossz, beágyazás mélysége),
+más részüket pedig LLM-ek pontozzák (elnevezések kifejezősége).
 Ezt követően azt vizsgálom, hogy e metrikák hogyan korrelálnak az emberek és az egyes modellek pontszámaival.
 Ha ugyanazok a metrikák hasonló erősséggel korrelálnak mindkét fél pontszámaival,
 akkor az arra utalhat, hogy az LLM-ek és az emberek hasonló szempontok szerint ítélik meg az olvashatóságot.
@@ -193,7 +193,7 @@ követve a szoftver nehézségét két részre bontják: a megoldandó feladatb�
 lényegi (\textit{essential}) és a megvalósítás során keletkező járulékos
 (\textit{accidental}) komplexitásra \cite{brooks1987nosilver}. Eszerint a
 komplexitás a szoftver lényegi, a feladatból adódó tulajdonsága, az olvashatóság
-ezzel szember járulékos, mert azt a kódot leíró fejlesztő alakítja. Ugyanígy
+ezzel szemben járulékos, mert azt a kódot leíró fejlesztő alakítja. Ugyanígy
 elhatárolják az olvashatóságot a kódolási szabványok követésétől is, mivel az
 utóbbi elsősorban a kód egységességét szolgálja, nem közvetlenül az
 olvashatóságát \cite{buse2010learning}.
@@ -263,7 +263,7 @@ Az átlagolás megőrzi, hogy az értékelők összességében mennyire tartanak
 viszont kiszűri a pontozás személyes ízlésből adódó eltéréseit.
 Egy átlagos értékelő és a csoportátlag közötti Spearman-korreláció
 0,55 volt. A szerzők értelmezése szerint ez azt jelenti, hogy az emberek
-jelentősen, de nem túlnyomó mértékben egyet értenek abban, milyen az olvasható
+jelentősen, de nem túlnyomó mértékben egyetértenek abban, milyen az olvasható
 kód.
 
 Buse és Weimer modellje 25 szintaktikai jellemzőt használt, amelyek mindegyike
@@ -274,11 +274,11 @@ csúcs között itt volt természetes határ.
 Erre a bináris címkére tíz Weka-osztályozót (például Bayes-osztályozót, logisztikus regressziót)
 tanítottak, melyek közül a legjobbak a kódrészletek 75-80\%-át sorolták a helyes
 csoportba \cite{buse2008metric}. A szerzők az osztályozók közül a
-Bayes-osztályozó kimenetét közvetlenül is összevetették a emberi átlaggal,
+Bayes-osztályozó kimenetét közvetlenül is összevetették az emberi átlaggal,
 és erre 0,71-es Spearman-korrelációt kaptak. Ez magasabb egy átlagos értékelő
 0,55-ös értékénél, ám nem tekinthető független tesztnek, mert a modellt éppen
 arra az átlagra tanították, amellyel összevetik. A jellemzők közül az azonosítók
-és a karakterek soronkénti száma korrelált a legerősebben a emberi átlaggal, míg
+és a karakterek soronkénti száma korrelált a legerősebben az emberi átlaggal, míg
 az átlagos azonosítóhossz ezzel szemben szinte egyáltalán nem, a megjegyzések
 aránya pedig csak mérsékelten \cite{buse2010learning}.
 
@@ -299,9 +299,8 @@ kimutatták ennek ellenkezőjét,
 hogy a jellemzők közül több is erősen korrelál a karakter- vagy szószámmal.
 
 Posnett és munkatársai három egyszerű jellemzőt javasoltak: a sorok számát, a
-Halstead-térfogatot és a forrásszöveg bájtszintű entrópiát (forrásszöveg
-karaktereloszlásának egyenletessége). Az ezekre épülő modell a Buse-modellnél
-szignifikánsan jobban teljesített. A humán átlaggal a Halstead-térfogat
+Halstead-térfogatot és a forrásszöveg bájtszintű entrópiáját (forrásszöveg
+karaktereloszlásának egyenletessége). A humán átlaggal a Halstead-térfogat
 korrelált a legerősebben ($\rho = -0{,}64$), ami azt jelzi, hogy azonos kódméret
 mellett a több és változatosabb token rontja az olvashatóságot. A sorok száma
 ezzel szemben csak gyengén korrelált vele ($\rho = +0{,}23$), a szerzők mégis
@@ -310,7 +309,7 @@ kimutatták, hogy a méret mint jellemző nem hagyható ki a modellből. A model
 F-mérték és a ROC-görbe alatti terület segítségével.
 A szerzők mérése szerint a Buse-modell ugyanezen az adathalmazon 75\%-os találati arányt,
 0,74-es F-mértéket és 0,77-es ROC-görbe alatti területet ért el.
-Az új modell mind a három mérőszámban jelentősen jobbnak bizonyult,
+Az új modell mind a három mérőszámban szignifikánsan jobbnak bizonyult,
 viszont pontos értékeit csak ábrán közölték.
 A szerzők emellett lineáris regresszióval az átlagpontszámok varianciájának
 mintegy 55\%-át magyarázták, ugyanannyit, mint a Buse-féle jellemzők esetében.
@@ -384,7 +383,7 @@ pontosságot ért el, amivel minden korábbi modellt felülmúl \cite{mi2022towa
 
 Sergeyuk és munkatársai azt vizsgálták, hogy
 mennyire egyezik Posnett, Dorn, Scalabrino, valamint Mi és munkatársai 2022-es
-modelljének ítélete a fejlesztőkével olyan új kódon, amely teljesen eltértek a
+modelljének ítélete a fejlesztőkével olyan új kódon, amely teljesen eltért a
 modellek adathalmazában található forráskódoktól \cite{sergeyuk2024reassessing}.
 A vizsgálat hátterében az a kérdés állt, hogy ezek a modellek tanulási célként
 szolgálhatnának-e az LLM-ek olvashatósági finomhangolásánál. A kísérlethez a
@@ -428,9 +427,9 @@ körüli értéket mutatott. Ugyanezen a Java-adathalmazon a Scalabrino-féle mo
 a klasszikus, jellemzőalapú modellnél. Az LLM-ek emellett az embereknél
 optimistábbnak bizonyultak: a kódrészletek 65\%-át ítélték meg olvashatónak,
 szemben az emberek 44\%-ával. Az összetettebb promptolási stratégiák (a few-shot
-és a szakértői egyetértés) ugyan magasabb pontszámokat adtak, de az emberektől
-való átlagos eltérése (MAE) ezeknek a pontszámoknak is ezeknél volt a
-legnagyobb. A legkisebb átlagos eltérést a legegyszerűbb, zero-shot prompt adta.
+és a szakértői egyetértés) ugyan magasabb pontszámokat adtak, de az ezekből
+származó pontszámoknak volt a legynagyobb átlagos eltérése (MAE) az emberi értékelésektől.
+A legkisebb átlagos eltérést a legegyszerűbb, zero-shot prompt adta.
 Az átlagos eltérés azonban érzékeny a pontszámok eltolódására is, ezért ez
 önmagában keveset árul el arról, hogy mennyire jól rangsorol egy modell. A
 nagyobb modellek kisebb átlagos eltéréssel pontoztak, ezt azonban különböző
@@ -438,7 +437,7 @@ modellcsaládok összehasonlításából állapították meg, így a méret hat�
 választható el a modellcsaládétól.
 
 Ahogy előbb is említettem, a modellek a pontszám mellett rövid szöveges
-indoklást is adtak, amiket a szerzők szintén elemezték. Ezekben a leggyakrabban
+indoklást is adtak, amiket a szerzők szintén elemeztek. Ezekben a leggyakrabban
 a megjegyzések, az elnevezések, a behúzás és a szerkezet jelentek meg (az
 indoklások ~82\%-ában), ami arra utal, hogy az LLM-ek elsősorban felszíni,
 formai jellemzőkre támaszkodnak. A szerzők olyan promptokkal is kísérleteztek,
@@ -463,7 +462,7 @@ azok újraértékelését és a CoReEval benchmarkot foglalja össze.
 A tanított modellek közölt eredményei többnyire a bináris címkék osztályozására vonatkoznak,
 a pontosságuk pedig 75 és 85\% között van.
 Buse és Weimer legjobb osztályozói 75-80\%-os pontosságot értek el,
-míg Posnett és munkatársai modellje pedig ugyanazon az adathalmazon ennél is jobban teljesített.
+míg Posnett és munkatársai modellje ugyanazon az adathalmazon ennél is jobban teljesített.
 Scalabrino és munkatársai egyesített modellje a három adathalmaz 660 kódrészletén 84,4\%-os pontosságot ért el,
 Mi és munkatársai 2022-es modellje pedig átlagosan 85,3\%-ot.
 Mi és munkatársai 2018-as modelljének 83,8\%-os pontossága csak a szélső negyedek osztályozására vonatkozik,
@@ -567,8 +566,8 @@ A kísérletekhez a \ref{sec:related:models}. szakaszban ismertetett három,
 emberek által pontozott adathalmaz Java-nyelvű kódrészleteit használom. Ezeket a
 kódrészleteket Krodinger egyetlen, 421 kódrészletből álló adathalmazba
 gyűjtötte, és tette közzé a Hugging Face platformon \cite{krodinger2023merged}.
-Az adathalmaz bejegyzései a kódrészletet és a hozzájuk tartozó emberi pontszámok átlagát tartalmazza.
-A pontozás egy 1-től 5-ig terjedő skálán, ahol az 1 a nagyon nehezen, az 5 a nagyon könnyen
+Az adathalmaz bejegyzései a kódrészletet és a hozzájuk tartozó emberi pontszámok átlagát tartalmazzák.
+A pontozás egy 1-től 5-ig terjedő skálán történt, ahol az 1 a nagyon nehezen, az 5 a nagyon könnyen
 olvasható kódot jelöli. Az átlagoláson kívül más feldolgozást nem végeztek az
 adatokon.
 
@@ -1025,8 +1024,7 @@ méretet és a komplexitást, a megjegyzéseket, valamint az elnevezéseket mér
 		százalékban. \\
 		\hline
 		Dokumentációs megjegyzések sűrűsége \newline \texttt{docstring\_density} &
-		Ugyanez az arány csak a dokumentációs megjegyzésekre (Javában a
-		\texttt{/** */} blokkokra). \\
+		Ugyanez az arány csak a dokumentációs megjegyzésekre. \\
 		\hline
 	\end{tabular}\par\medskip
 	\begin{tabular}{ | p{5.6cm} | p{7.8cm} | }
@@ -1034,8 +1032,7 @@ méretet és a komplexitást, a megjegyzéseket, valamint az elnevezéseket mér
 		\multicolumn{2}{|l|}{\textit{Elnevezések}} \\
 		\hline
 		Elnevezési konvenció követése \newline \texttt{naming\_convention\_adherence} &
-		Az azonosítók hány százaléka követi a nyelv szokásos írásmódját (Javában a
-		kis kezdőbetűs camelCase-t vagy a nagy kezdőbetűs neveket). \\
+		Az azonosítók hány százaléka követi a nyelv szokásos írásmódját. \\
 		\hline
 		Átlagos azonosítóhossz \newline \texttt{identifier\_length} &
 		Az azonosítók átlagos karakterszáma. \\
@@ -1045,9 +1042,7 @@ méretet és a komplexitást, a megjegyzéseket, valamint az elnevezéseket mér
 		egyező nevet. \\
 		\hline
 	\end{tabular}
-	\caption[Az algoritmikus metrikák]{Az algoritmikus metrikák. A
-	számításukból a karakterláncok és a megjegyzések előtte kimaradnak, kivéve a
-	megjegyzéseket mérő metrikákat.}
+	\caption[Az algoritmikus metrikák]{Az algoritmikus metrikák.}
 	\label{tab:method:algmetrics}
 \end{table}
 
@@ -1065,71 +1060,66 @@ A prompt teljes szövege az \ref{app:prompts}.~függelékben olvasható.
 	\small
 	\let\oldtexttt\texttt
 	\renewcommand{\texttt}[1]{\oldtexttt{\footnotesize #1}}
-	\begin{tabular}{ | p{5.9cm} | p{5.5cm} | p{1.9cm} | }
+	\begin{tabular}{ | p{5.9cm} | p{7.4cm} | }
 		\hline
-		\textbf{Metrika} & \textbf{Leírás} & \textbf{Magasabb érték} \\
+		\textbf{Metrika} & \textbf{Leírás} \\
 		\hline \hline
-		\multicolumn{3}{|l|}{\textit{Elnevezések}} \\
+		\multicolumn{2}{|l|}{\textit{Elnevezések}} \\
 		\hline
 		Elnevezések találósága \newline \texttt{appropriateness\_of\_names} &
 		Mennyire tükrözik a változók, függvények és osztályok nevei a céljukat és
-		a használatukat. & jobb \\
+		a használatukat. \\
 		\hline
 		Elnevezések következetessége \newline \texttt{consistency\_of\_naming} &
-		Mennyire következetesen alkalmazza a kód az elnevezési szabályokat. & jobb \\
+		Mennyire következetesen alkalmazza a kód az elnevezési szabályokat. \\
 		\hline
 		Nevek kiejthetősége \newline \texttt{pronounceability\_of\_names} &
-		Mennyire könnyen kiejthetők a változók, függvények és osztályok nevei. &
-		jobb \\
+		Mennyire könnyen kiejthetők a változók, függvények és osztályok nevei. \\
 		\hline
 	\end{tabular}\par\medskip
-	\begin{tabular}{ | p{5.9cm} | p{5.5cm} | p{1.9cm} | }
+	\begin{tabular}{ | p{5.9cm} | p{7.4cm} | }
 		\hline
-		\multicolumn{3}{|l|}{\textit{Megjegyzések}} \\
+		\multicolumn{2}{|l|}{\textit{Megjegyzések}} \\
 		\hline
 		Megjegyzések világossága \newline \texttt{clarity\_of\_comments} &
-		Mennyire világosak és informatívak a megjegyzések. & jobb \\
+		Mennyire világosak és informatívak a megjegyzések. \\
 		\hline
 		Megjegyzések hasznossága \newline \texttt{usefulness\_of\_comments} &
-		Mennyire segítik a megjegyzések a kód megértését. & jobb \\
+		Mennyire segítik a megjegyzések a kód megértését. \\
 		\hline
 		Megjegyzések és kód összhangja \newline
 		\texttt{consistency\_of\_comments\_and\_code} &
-		Mennyire egyeznek a megjegyzések a kód tényleges működésével. & jobb \\
+		Mennyire egyeznek a megjegyzések a kód tényleges működésével. \\
 		\hline
 	\end{tabular}\par\medskip
-	\begin{tabular}{ | p{5.9cm} | p{5.5cm} | p{1.9cm} | }
+	\begin{tabular}{ | p{5.9cm} | p{7.4cm} | }
 		\hline
-		\multicolumn{3}{|l|}{\textit{Komplexitás és érthetőség}} \\
+		\multicolumn{2}{|l|}{\textit{Komplexitás és érthetőség}} \\
 		\hline
 		Átfogó érthetőség \newline \texttt{high\_level\_understandability} &
-		Mennyire könnyű megérteni a kód általános szerkezetét és célját. & jobb \\
+		Mennyire könnyű megérteni a kód általános szerkezetét és célját. \\
 		\hline
 		Kognitív terhelés \newline \texttt{cognitive\_load} &
-		Mekkora szellemi erőfeszítést igényel a kód megértése. & rosszabb \\
+		Mekkora szellemi erőfeszítést igényel a kód megértése. \\
 		\hline
 		Idiómák használata \newline \texttt{use\_of\_idioms} &
-		Mennyire használja a kód a nyelv megszokott szerkezeteit és mintáit. &
-		jobb \\
+		Mennyire használja a kód a nyelv megszokott szerkezeteit és mintáit. \\
 		\hline
 	\end{tabular}\par\medskip
-	\begin{tabular}{ | p{5.9cm} | p{5.5cm} | p{1.9cm} | }
+	\begin{tabular}{ | p{5.9cm} | p{7.4cm} | }
 		\hline
-		\multicolumn{3}{|l|}{\textit{Hibakezelés és konvenciók}} \\
+		\multicolumn{2}{|l|}{\textit{Hibakezelés és konvenciók}} \\
 		\hline
 		Hibakezelés világossága \newline \texttt{error\_handling\_clarity} &
-		Mennyire világosan kezeli a kód a hibákat és a kivételeket. & jobb \\
+		Mennyire világosan kezeli a kód a hibákat és a kivételeket. \\
 		\hline
 		Projektkonvenciók követése \newline
 		\texttt{adherence\_to\_project\_conventions} &
 		Mennyire követi a kód a hasonló projektekben szokásos konvenciókat és
-		irányelveket. & jobb \\
+		irányelveket. \\
 		\hline
 	\end{tabular}
-	\caption[Az LLM-ekkel pontozott metrikák]{Az LLM-ekkel pontozott metrikák.
-	Mindegyik 0 és 100 közötti egész pontszámot kap. Az utolsó oszlop azt mutatja,
-	hogy a prompt szerint a magasabb érték jobb vagy rosszabb olvashatóságot
-	jelent.}
+	\caption[Az LLM-ekkel pontozott metrikák]{Az LLM-ekkel pontozott metrikák.}
 	\label{tab:method:llmmetrics}
 \end{table}
 
@@ -1151,7 +1141,7 @@ mennyire értenek egyet egymással.
 
 A tizenkét gondolkodás nélküli modellváltozat mindegyike kódrészletenként minden
 LLM-metrikát egyszer pontoz. Az ajánlott mintavételi beállításokat itt is
-alkalmazom. Egy adott kódrészlethez tartozó LLM-metrika értékét az esetleg értékelő modellek
+alkalmazom. Egy adott kódrészlethez tartozó LLM-metrika értékét az értékelő modellek
 pontszámainak átlaga adja. Amikor egy modellváltozat olvashatósági pontszámait
 elemzem, az átlagból kihagyom az ugyanazon modell ugyanazzal a kvantálással
 adott metrikapontszámait (\textit{leave-one-out}, azaz egy értékelő kihagyása).
@@ -1238,30 +1228,12 @@ fogalmazom meg, hogy a pontszám együtt mozog egy metrikával, és nem úgy, ho
 \chapter{Eredmények}
 \label{ch:results}
 
-%szb: összegző gondolatok: szerintem okés, talán itt-ott picit hosszúnak és kicsit talán túlságosan magyarázósnak érzem. Néhol picit boarderline, hogy
-% épp már az eredményt csak közlöd még, vagy már értelmezed. Nem rossz így, és nincs is nagyon olyan rész, amit ki tudnék emelni. Majd nézem az eredmények értelmezését
-% és akkor valszeg jobb rálátásom lesz erre, de addig is mindenesetre gondoltam ezt leírom... 
-
 Ez a fejezet a kutatómunka eredményeit ismerteti.
 Az első szakasz az emberi pontszámokkal való egyezést mutatja be a futások válaszadási arányával együtt (RQ1).
 A második és a harmadik szakasz a modelltulajdonságok és a promptolási stratégiák hatását
 tárgyalja (RQ2). A negyedik szakasz a Scalabrino-féle modellel való összevetést
 (RQ3), az ötödik pedig a pontszámokkal együtt mozgó kódtulajdonságokat (RQ4)
 tartalmazza.
-
-%szb: sztem ez ide nem annyira illik. Az eredmények alfejezet feladata alapból röviden tömören egzaktan az eredményeket bemutatni
-% az összefoglalás, következtetés, értelmezés már a discussion feladata
-Az eredmények a következőképpen összegezhetők. A 96 futás (ami a 24
-modellváltozat és a négy promptolási stratégia kombinációja)
-Spearman-korrelációja az emberi átlagpontszámokkal 0,242 és 0,490 közé esik, a
-mediánja 0,401. A kvantálás és a gondolkodási mód egyetlen pár esetében sem
-változtatja meg szignifikánsan a korrelációt. A méret 16 párból kettőnél mutat
-szignifikáns hatást, mindkétszer a nagyobb modell javára. A Friedman-próba
-alapján a promptolási stratégiák között nincs szignifikáns különbség. A 24
-modellváltozat közül 13 ér el magasabb korrelációt a Scalabrino-féle modellnél
-ugyanazokon a kódrészleteken, de egyik különbség sem szignifikáns. Az emberek és
-a modellváltozatok pontszámaival egyaránt az átfogó érthetőség metrika
-korrelációja a legmagasabb.
 
 \section{Egyezés az emberi ítéletekkel}
 \label{sec:results:agreement}
@@ -1546,11 +1518,9 @@ míg a négybitesek eredményeit a függelék tartalmazza.
 % KVANTÁLÁS ÁBRA
 \begin{figure}[htbp]
 	\centering
-	\includegraphics[width=0.49\textwidth]{figures/results_quantization_nothinking.png}
-	\hfill
-	\includegraphics[width=0.49\textwidth]{figures/results_quantization_thinking.png}
+	\includegraphics[width=\textwidth]{figures/results_quantization.png}
 	\caption[A kvantálás hatása]{A modellek négy- és nyolcbites változatának átlagos Spearman-korrelációját
-	(a négy promptolási stratégia átlagát) közvetlen válaszadó (balra) és gondolkodó módban (jobbra) ábrázolja az ábra.}
+	(a négy promptolási stratégia átlagát) közvetlen válaszadó (közv.) és gondolkodó módban (gond.) ábrázolja az ábra.}
 	\label{fig:results:quantization}
 \end{figure}
 
@@ -1687,16 +1657,26 @@ magasabb a Scalabrino-féle modellénél.
 	\setlength{\tabcolsep}{4pt}
 	\fitwidth{\begin{tabular}{ | l | r | r | r | r | r | r | }
 		\hline
-		\textbf{Forrás} & \makecell{\textbf{Kód-}\\\textbf{részletek}} & \makecell{\textbf{Scalabrino-}\\\textbf{féle modell}} & \makecell{\textbf{Modell-}\\\textbf{változatok}\\\textbf{mediánja}} & \makecell{\textbf{Legjobb}\\\textbf{modellváltozat}} & \makecell{\textbf{Leggyengébb}\\\textbf{modellváltozat}} & \makecell{\textbf{Magasabb}\\\textbf{(a 24-ből)}} \\
+		\textbf{Forrás} &
+		\makecell{\textbf{Kód-}\\\textbf{részletek}} &
+		\makecell{\textbf{Scalabrino-}\\\textbf{féle modell}} &
+		\makecell{\textbf{Modell-}\\\textbf{változatok}\\\textbf{mediánja}} &
+		\makecell{\textbf{Legjobb}\\\textbf{modellváltozat}} &
+		\makecell{\textbf{Leggyengébb}\\\textbf{modellváltozat}} &
+		\makecell{\textbf{Magasabb}\\\textbf{(a 24-ből)}} \\
 		\hline \hline
-		Buse és Weimer & 100 & $0{,}616$ & $0{,}279$ & \makecell[r]{$0{,}435$\\\footnotesize Qwen3.8 27B, 8 bit, közv.} & \makecell[r]{$0{,}072$\\\footnotesize Qwen3.5 9B, 4 bit, közv.} & 0 \\
+		Buse és Weimer & 100 & $0{,}616$ & $0{,}279$ & \makecell[r]{$0{,}435$\\\footnotesize Qwen3.8 27B, 8 bit, közv.} &
+		\makecell[r]{$0{,}072$\\\footnotesize Qwen3.5 9B, 4 bit, közv.} & 0 \\
 		\hline
-		Dorn & 121 & $0{,}490$ & $0{,}535$ & \makecell[r]{$0{,}610$\\\footnotesize Gemma-4 12B, 8 bit, gond.} & \makecell[r]{$0{,}328$\\\footnotesize Qwen3.5 4B, 8 bit, közv.} & 16 \\
+		Dorn & 121 & $0{,}490$ & $0{,}535$ & \makecell[r]{$0{,}610$\\\footnotesize Gemma-4 12B, 8 bit, gond.} &
+		\makecell[r]{$0{,}328$\\\footnotesize Qwen3.5 4B, 8 bit, közv.} & 16 \\
 		\hline
-		Scalabrino és munkatársai & 200 & $0{,}610$ & $0{,}407$ & \makecell[r]{$0{,}484$\\\footnotesize Gemma-4 31B, 8 bit, közv.} & \makecell[r]{$0{,}262$\\\footnotesize Qwen3.5 4B, 4 bit, gond.} & 0 \\
+		Scalabrino és munkatársai & 200 & $0{,}610$ & $0{,}407$ & \makecell[r]{$0{,}484$\\\footnotesize Gemma-4 31B, 8 bit, közv.} &
+		\makecell[r]{$0{,}262$\\\footnotesize Qwen3.5 4B, 4 bit, gond.} & 0 \\
 		\hline
 		\hline
-		Teljes adathalmaz & 421 & $0{,}415$ & $0{,}396$ & \makecell[r]{$0{,}459$\\\footnotesize Qwen3.8 27B, 4 bit, közv.} & \makecell[r]{$0{,}268$\\\footnotesize Qwen3.5 4B, 8 bit, közv.} & 13 \\
+		Teljes adathalmaz & 421 & $0{,}415$ & $0{,}396$ & \makecell[r]{$0{,}459$\\\footnotesize Qwen3.8 27B, 4 bit, közv.} &
+		\makecell[r]{$0{,}268$\\\footnotesize Qwen3.5 4B, 8 bit, közv.} & 13 \\
 		\hline
 	\end{tabular}}
 	\caption[A Scalabrino-féle modell és a modellváltozatok forrásonként]{A Scalabrino-féle modell és a
@@ -1727,12 +1707,12 @@ modellváltozatait kevesebb kódrészleten (63-289) lehetett összevetni, mert c
 azokat a kódrészleteket vettem figyelembe, amelyek mind a négy futásban
 értékelhető pontszámot kaptak.
 
-\section{A pontszámokkal együtt mozgó kódtulajdonságok} %szb: itt jut eszembe, hogy még nem javítottad a javaslataimnak megflelően a methodot. Ha megteszed,
-% kérlek majd nézz rá ismét az eredményekre, hogy ha ott átfogalmazol valamit, az itt is látszódjon
+\section{A pontszámokkal együtt mozgó kódtulajdonságok}
 \label{sec:results:metrics}
 
 A metrikák és a pontszámok közötti kapcsolatot a
-\ref{tab:results:metrics}.~táblázat szemlélteti (RQ4). Az emberi
+\ref{fig:results:metrics}.~ábra szemlélteti (RQ4), a részletes értékeket a
+\ref{tab:app:metrics}.~függeléktáblázat tartalmazza. Az emberi
 átlagpontszámokkal az átfogó érthetőség mutatja a legmagasabb korrelációt
 ($+0{,}476$). Ezt a megjegyzések világossága ($+0{,}427$) és hasznossága
 ($+0{,}405$) követi, majd az elnevezések következetessége ($+0{,}383$).
@@ -1749,74 +1729,15 @@ behúzás és a kapcsos zárójelek következetessége, az elnevezési konvenci�
 követése, a legnagyobb beágyazási mélység és a foglalt nevek elfedése 0,11-nél
 gyengébb korrelációt mutat.
 
-% A METRIKÁK EMBEREKKEL ÉS LLM-EKKEL VALÓ KORRELÁCIÓI ÉS HELYEZÉSEI
-\begin{table}[htbp]
+% A METRIKÁK EMBEREKKEL ÉS LLM-EKKEL VALÓ KORRELÁCIÓINAK ÁBRÁJA
+\begin{figure}[htbp]
 	\centering
-	\small
-	\setlength{\tabcolsep}{4pt}
-	\fitwidth{\begin{tabular}{ | l | c | r | r | r | r | r | r | }
-		\hline
-		\textbf{Metrika} & \textbf{Típus} & \multicolumn{2}{c |}{\textbf{Emberek}} & \multicolumn{2}{c |}{\textbf{Modellváltozatok}} & \multicolumn{2}{c |}{\makecell{\textbf{Az embereknél}\\\textbf{(a 24-ből)}}} \\
-		& & $\boldsymbol{\rho}$ & \textbf{rang} & $\boldsymbol{\rho}$ & \textbf{rang} & \textbf{erősebben} & \textbf{gyengébben} \\
-		\hline \hline
-		átfogó érthetőség & LLM & $+0{,}476$ & 1 & $+0{,}666$ & 1 & 18 & 0 \\
-		\hline
-		megjegyzések világossága & LLM & $+0{,}427$ & 2 & $+0{,}435$ & 7 & 0 & 0 \\
-		\hline
-		megjegyzések hasznossága & LLM & $+0{,}405$ & 3 & $+0{,}425$ & 9 & 0 & 0 \\
-		\hline
-		elnevezések következetessége & LLM & $+0{,}383$ & 4 & $+0{,}527$ & 4 & 15 & 0 \\
-		\hline
-		megjegyzéssűrűség & alg. & $+0{,}369$ & 5 & $+0{,}293$ & 12 & 0 & 0 \\
-		\hline
-		kognitív terhelés & LLM & $-0{,}338$ & 6 & $-0{,}480$ & 6 & 16 & 0 \\
-		\hline
-		idiómák használata & LLM & $+0{,}336$ & 7 & $+0{,}612$ & 2 & 22 & 0 \\
-		\hline
-		megjegyzések és kód összhangja & LLM & $+0{,}330$ & 8 & $+0{,}401$ & 10 & 3 & 0 \\
-		\hline
-		nevek kiejthetősége & LLM & $+0{,}321$ & 9 & $+0{,}365$ & 11 & 0 & 0 \\
-		\hline
-		hibakezelés világossága & LLM & $+0{,}316$ & 10 & $+0{,}427$ & 8 & 11 & 0 \\
-		\hline
-		elnevezések találósága & LLM & $+0{,}310$ & 11 & $+0{,}582$ & 3 & 22 & 0 \\
-		\hline
-		projektkonvenciók követése & LLM & $+0{,}272$ & 12 & $+0{,}524$ & 5 & 22 & 0 \\
-		\hline
-		dokumentációs megjegyzések sűrűsége & alg. & $+0{,}269$ & 13 & $+0{,}270$ & 14 & 0 & 0 \\
-		\hline
-		Halstead-térfogat & alg. & $-0{,}247$ & 14 & $-0{,}118$ & 17 & 0 & 8 \\
-		\hline
-		átlagos sorhossz & alg. & $-0{,}241$ & 15 & $+0{,}107$ & 21 & 0 & 24 \\
-		\hline
-		szóközhasználat & alg. & $+0{,}220$ & 16 & $+0{,}112$ & 19 & 0 & 1 \\
-		\hline
-		ciklomatikus komplexitás & alg. & $-0{,}210$ & 17 & $-0{,}280$ & 13 & 8 & 0 \\
-		\hline
-		kódsorok száma & alg. & $-0{,}184$ & 18 & $-0{,}198$ & 16 & 0 & 1 \\
-		\hline
-		átlagos azonosítóhossz & alg. & $-0{,}137$ & 19 & $+0{,}111$ & 20 & 7 & 15 \\
-		\hline
-		behúzás következetessége & alg. & $+0{,}108$ & 20 & $+0{,}118$ & 18 & 0 & 0 \\
-		\hline
-		elnevezési konvenció követése & alg. & $+0{,}098$ & 21 & $+0{,}101$ & 22 & 0 & 0 \\
-		\hline
-		legnagyobb beágyazási mélység & alg. & $-0{,}088$ & 22 & $-0{,}204$ & 15 & 13 & 0 \\
-		\hline
-		foglalt nevek elfedése & alg. & $+0{,}081$ & 23 & $+0{,}060$ & 24 & 0 & 0 \\
-		\hline
-		kapcsos zárójelek következetessége & alg. & $+0{,}059$ & 24 & $+0{,}097$ & 23 & 0 & 0 \\
-		\hline
-	\end{tabular}}
+	\includegraphics[width=0.8\textwidth]{figures/results_metrics.png}
 	\caption[A metrikák és a pontszámok kapcsolata]{A metrikák Spearman-korrelációja az emberi
 	átlagpontszámokkal és a modellváltozatok pontszámaival (a 24 modellváltozat korrelációinak Fisher-féle
-	átlaga), valamint a metrikák helye a két rangsorban. A rangsor a korreláció abszolút értékén alapul, az
-	előjel az irányt mutatja. Az utolsó két oszlop azt adja meg, a 24 modellváltozat közül hánynál nagyobb,
-	illetve kisebb a korreláció abszolút értéke az emberekénél a Holm-korrekció után is szignifikánsan.
-	Ellentétes előjelű korrelációknál ez az összevetés csak az abszolút értékre vonatkozik.
-	A sorok az emberi rangsor szerint követik egymást.}
-	\label{tab:results:metrics}
-\end{table}
+	átlaga), az emberi rangsor sorrendjében. A metrika neve mellett a típusa áll.}
+	\label{fig:results:metrics}
+\end{figure}
 
 A modellváltozatok pontszámaival is az átfogó érthetőség korrelációja a
 legmagasabb ($+0{,}666$), ha a 24 modellváltozat korrelációit Fisher-féle
@@ -1832,7 +1753,7 @@ pedig az embereknél $-0{,}137$, a modellváltozatoknál $+0{,}111$.
 A két rangsor hasonlóságát a metrikák erősségei közötti Spearman-korreláció adja
 meg. Az összesített rangsornál ez az érték 0,830. Modellváltozatonként 0,750 és
 0,826 közé esik, mediánja 0,778. A modellváltozatok több LLM-metrikát az
-embereknél kimutathatóan erősebben követnek (\ref{tab:results:metrics}.~táblázat, utolsó két oszlop). Az elnevezések találóságát, az
+embereknél kimutathatóan erősebben követnek (\ref{tab:app:metrics}.~függeléktáblázat, utolsó két oszlop). Az elnevezések találóságát, az
 idiómák használatát és a projektkonvenciók követését a 24 modellváltozatból 22
 követi erősebben, az átfogó érthetőséget 18, a kognitív terhelést 16. Ezzel
 szemben az átlagos sorhossz korrelációja mind a 24 modellváltozatnál
@@ -1918,31 +1839,27 @@ erősségének különbsége mediánban $-0{,}095$.
 \label{ch:discussion}
 
 Ez a fejezet a \ref{ch:results}.~fejezetben bemutatott eredményeket értelmezi.
-Az első szakaszban ezeket az eredményeket a kutatási kérdések sorrendjében értelmezem.
-A második szakasz az eredményekre vonatkozó érvényességi korlátokkal foglalkozik.
-A harmadik szakasz azt foglalja össze, milyen jelentőséggel bírnak az eredmények az LLM-ek
-olvashatósági értékelésben való használata és a további kutatások szempontjából.
-
-\section{Az eredmények értelmezése}
-\label{sec:discussion:interpretation}
-
-Ez a szakasz a négy kutatási kérdésre adott válaszokat fogalmazza meg.
+Az első négy szakasz a kutatási kérdések sorrendjében halad.
 Először azt tárgyalom, mennyire képesek a vizsgált LLM-ek az olvashatóság becslésére (RQ1).
 Utána a modelltulajdonságok és a promptolási stratégiák szerepét elemzem (RQ2).
-A harmadik alszakaszban az LLM-ek és a korábbi, nem LLM-alapú olvashatósági modellek összevetése következik (RQ3).
-Végül az utolsó alszakasz a pontszámokkal együtt mozgó kódtulajdonságokat értelmezi (RQ4).
+A harmadik szakaszban az LLM-ek és a korábbi, nem LLM-alapú olvashatósági modellek összevetése következik (RQ3),
+a negyedik pedig a pontszámokkal együtt mozgó kódtulajdonságokat értelmezi (RQ4).
+Az ötödik szakasz az eredményekre vonatkozó érvényességi korlátokkal foglalkozik.
+A hatodik szakasz azt foglalja össze, milyen jelentőséggel bírnak az eredmények az LLM-ek
+olvashatósági értékelésben való használata és a további kutatások szempontjából.
 
-\subsection{Az LLM-ek képessége az olvashatóság becslésére}
+\section{Az LLM-ek képessége az olvashatóság becslésére}
 \label{sec:discussion:rq1}
 
 A vizsgált LLM-ek mind a 96 futásban a véletlennél jobban rangsorolták a kódrészleteket olvashatóság szerint,
 ahogy a futások szignifikánsan pozitív Spearman-korrelációjából látható.
-A korrelációk 0,242 és 0,490 közé esnek, mediánjuk 0,401.
+A korrelációk 0,242 és 0,490 közé esnek, mediánjuk 0,401 (\ref{tab:results:agreement}.~táblázat).
+Viszonyításként Buse és Weimer adatain egy átlagos emberi értékelő 0,55-ös korrelációt mutatott a
+csoportátlaggal~\cite{buse2010learning}. A futások mediánja tehát jelentősen elmarad attól,
+amennyire egy ember egyetért a többiekkel.
 
 Ha a pontszámok értékét vizsgáljuk, nem pedig a sorrendet, akkor az egyezés gyengébbnek mutatkozik
-(\ref{tab:results:families}.~táblázat).
-A modellek viszonylag jól visszaadják a kódrészletek sorrendjét,
-de a konkrét pontszámok kevésbé egyeznek az emberekével.
+(\ref{tab:results:measures}.~táblázat).
 A sorrendet vizsgáló mérőszámok hasonló képet adnak, mint a Spearman-korreláció.
 Az AUC mediánja például 0,694, azaz egy olvasható és egy nem olvasható kódrészlet közül a futások
 jellemzően mintegy 69\%-os valószínűséggel az olvasható kódrészletet pontozzák magasabbra
@@ -1952,23 +1869,28 @@ A QWK legfeljebb 0,418, a pontos egyezések arányának mediánja pedig 35,1\%.
 Négy futás kivételével a válaszok kevesebb mint fele egyezik az emberek kerekített átlagpontszámával.
 
 A rangsor és a skála eltérését részben az eltolás mértéke magyarázza.
-Ez azt mutatja meg, hogy egy modellváltozat átlagosan hány ponttal ad magasabb vagy alacsonyabb pontszámot az emberekénél.
 A Qwen3.5 család mind a nyolc modellváltozata szigorúbb az embereknél, méghozzá átlagosan 0,30 és 0,99 pont közötti mértékben.
 A Gemma-4 család gondolkodó módú változatai ezzel szemben magasabbra pontoznak az embereknél.
 Az ilyen eltolás a kódrészletek sorrendjén nem változtat, ezért a korrelációkat nem befolyásolja,
 a MAE-t és a pontos egyezést viszont ezzel szemben rontja.
-A vizsgált LLM-ek tehát a kódrészletek egymáshoz viszonyított megítélésében jobban teljesítenek,
-mint az emberek által használt skála eltalálásában.
 Az eltolás iránya ráadásul nem egységes, hanem modellcsaládonként és gondolkodási módonként is eltér.
+Ennek egy lehetséges magyarázata az, hogy az emberek és az LLM-ek eltérő helyzetben adják a pontszámot.
+Az emberi értékelők egy alkalommal több kódrészletet pontoztak,
+így pontszámaikat befolyásolhatta a többi kódrészlet (\ref{sec:related:models}.~szakasz).
+Az LLM ezzel szemben minden kódrészletet egymástól elkülönítve pontoz,
+és a skáláról legfeljebb a szintek szöveges leírását vagy néhány példát kap.
+A kódrészletek sorrendje így a tulajdonságaikból kirajzolódhat,
+a skála használatát viszont semmi sem igazítja az emberekéhez.
 
 Az olvashatóság becslésének fontos része az is, hogy az LLM mennyi kódrészletre ad értékelhető pontszámot.
-Közvetlen válaszadó módban minden kódrészlet kapott pontszámot, viszont gondolkodó módban
-ezzel szemben a válaszok egy jelentősebb része több modellváltozat esetében is csonkult.
-A 95\% alatti válaszadási arányt mutató futások kivétel nélkül a Qwen3.5 család gondolkodó módú futásai közé tartoztak.
-Ezek a modellváltozatok tehát jó néhány kódrészletnél kimerítik a 4096 tokenes gondolkodási keretet, mielőtt pontszámot adnának.
-A Gemma-4 és a Qwen3.8 családnál ugyanez a keret szinte minden esetben (futásonként a kódrészletek legalább 99,76\%-ánál) elegendőnek bizonyult.
-Mivel a mérőszámok csak az értékelhető válaszokon lettek kiszámolva,
-ezért a Qwen3.5 gondolkodó módú futásainak eredményei a kódrészletek egy szűkebb részére vonatkoznak.
+Csonkult válaszok csak gondolkodó módú futások alatt fordultak elő,
+és 95\% alatti válaszadási arányt csak a Qwen3.5 család futásai mutattak.
+Ezek a modellváltozatok tehát jó néhány kódrészletnél kimerítik a 4096 tokenes gondolkodási keretet,
+mielőtt pontszámot adnának, így értékelőként csak korlátozottan használhatók.
+A Gemma-4 és a Qwen3.8 családnál ugyanez a keret szinte minden esetben (futásonként a kódrészletek legalább 99,76\%-ánál) elegendőnek bizonyult
+(\ref{tab:app:errors}.~függeléktáblázat).
+A Qwen3.5 gondolkodó módú futásainak eredményei ezért a kódrészletek egy szűkebb részén alapulnak,
+így bizonytalanabbak a többi futásénál.
 
 A futások korrelációi között a legnagyobb eltérés a modellcsaládok mentén mutatkozik
 (\ref{tab:results:families}.~táblázat).
@@ -1977,7 +1899,7 @@ míg a Qwen3.5 családé ezzel szemben csupán 0,326.
 Az alacsonyabb értékre két kézenfekvő magyarázat is kínálkozik:
 a Qwen3.5 családban kisebb modellek szerepelnek (4B és 9B),
 illetve a csonkult válaszok is ennél a családnál fordultak elő a legnagyobb arányban.
-A különbség magyarázatára önmagában egyik tényező sem elegendő azonban (\ref{tab:discussion:smallmodels}.~táblázat),
+A különbség magyarázatára önmagában egyik tényező sem elegendő azonban (\ref{tab:results:agreement}.~táblázat),
 mert a szintén kis méretű Gemma-4 E4B nyolcbites változatai (közvetlen válaszadó és gondolkodó módban futtatott)
 magasabb korrelációt értek el (0,372 és 0,373), mint a Qwen3.5 4B nyolcbites változatai (0,268 és 0,334).
 A Gemma-4 E4B mindkét változata, valamint a Qwen3.5 4B közvetlen válaszadó változata is
@@ -1987,49 +1909,22 @@ A Qwen3.5 4B gondolkodó változatának átlagos korrelációja (0,334) ugyan ma
 de ez csak az értékelhető válaszokon számolt értékre igaz.
 Azon a 195 kódrészleten, amelyet a két változat mindegyik futása értékelt, a különbség már csak $+0{,}021$,
 és nem szignifikáns (\ref{tab:app:axis:reasoning}.~függeléktáblázat).
-A különbség tehát nem csak a méretből és a csonkult válaszokból fakad, hanem valószínűleg a modellcsaládból is.
-
-% TÁBLÁZAT A FELSOROLT ADATOK GYORS SZEMLÉLTETÉSÉRE
-\begin{table}[htbp]
-	\centering
-	\small
-	\begin{tabular}{ | l | c | c | r | r | }
-		\hline
-		\textbf{Család} &
-		\textbf{Méret} &
-		\textbf{Gond.} &
-		\makecell{\textbf{Válaszadási}\\\textbf{arány (\%)}} &
-		\makecell{\textbf{Átlagos Spearman-}\\\textbf{korreláció}} \\
-		\hline \hline
-		Gemma-4 & E4B & nem & 100,0 & $0{,}372$ \\
-		\hline
-		Gemma-4 & E4B & igen & 100,0 & $0{,}373$ \\
-		\hline
-		Qwen3.5 & 4B & nem & 100,0 & $0{,}268$ \\
-		\hline
-		Qwen3.5 & 4B & igen & 75,1--89,8 & $0{,}334$ \\
-		\hline
-	\end{tabular}
-	\caption[A két legkisebb modell válaszadási aránya és korrelációja]{A két legkisebb modell nyolcbites
-	változatainak válaszadási aránya és átlagos Spearman-korrelációja. A válaszadási arány a négy
-	promptolási stratégiával készült futás legkisebb és legnagyobb értéke (egy érték, ha mind a négy
-	futásé azonos). A korreláció a négy futás átlaga.}
-	\label{tab:discussion:smallmodels}
-\end{table}
+A különbség tehát nem csak a méretből és a csonkult válaszokból fakad,
+hanem valószínűleg a modellcsaládok eltérő tanításából is.
 
 Az RQ1 válasza összefoglalva így szól:
-a vizsgált kis és közepes méretű, lokálisan futtatott LLM-eket nem finomhangolták olvashatóság értékelésére,
+a vizsgált kis méretű, nyílt súlyú LLM-eket nem finomhangolták olvashatóság értékelésére,
 viszont ennek ellenére is a véletlennél jobban rangsorolják a kódrészleteket.
 Az emberek pontszámait azonban kevésbé találják el, mint a sorrendjüket.
 Ez látható például a modellcsaládonként vagy gondolkodási módonként más-más irányba eltolódó pontszámaikon.
-A vizsgált modellek közül a Gemma-4 és a Qwen3.8 család modelljei állnak közelebb az emberekhez
-a pontszámok értékét tekintve, míg a Qwen3.5 család modelljei bizonyulnak e téren a leggyengébbnek.
+A pontszámok értékét tekintve a Qwen3.5 család tér el a legjobban az emberektől,
+mivel ennek a családnak mind a nyolc modellváltozata szigorúbban pontoz az embereknél.
 
-\subsection{A modelltulajdonságok és a promptolási stratégia hatása}
+\section{A modelltulajdonságok és a promptolási stratégia hatása}
 \label{sec:discussion:rq2}
 
-A modelltulajdonságok hatását olyan párokon vizsgáltam,
-amelyeknél a pár két modellváltozata csak egyetlen tulajdonságban különbözik.
+A vizsgált modelltulajdonságok hatása a modellek rangsorolására kicsi,
+valamint mindegyik tulajdonság egyéni hatása kisebb, mint a modellcsaládok közötti különbség (\ref{sec:discussion:rq1}.~szakasz).
 A \ref{tab:results:axes}.~táblázat tengelyenként és modellcsaládonként foglalja össze a párok közötti különbségeket.
 A korreláció tekintetében az összesen 40 párosításból csupán kettőnél mutatható ki szignifikáns különbség.
 A tengelyek átlagos különbsége szintén kicsi:
@@ -2051,6 +1946,8 @@ A 16 párból 14-ben a nagyobb modell korrelációja bizonyul magasabbnak
 A különbség ugyanakkor csekély, ezért csupán két pár esetében szignifikáns.
 A Gemma-4 családban a javulás túlnyomó része az E4B és a 12B modell között jelentkezik (átlagosan $+0{,}056$),
 míg a 12B és a 31B modell között már csak $+0{,}010$ a növekedés (\ref{fig:results:size}.~ábra).
+Egy lehetséges magyarázat erre, hogy a korreláció felső határát az emberi átlagpontszámok megbízhatósága is korlátozza,
+ezért egy bizonyos méret felett a nagyobb modell már alig javíthat az egyezésen.
 A Qwen3.5 családban egyetlen negatív érték ($-0{,}076$) fordul elő,
 mégpedig a négybites, gondolkodó módú párnál,
 ahol mindkét modellváltozat válaszainak egy része csonkult.
@@ -2058,20 +1955,26 @@ Mivel csak két családban szerepel több méret, ezért nem állítható biztos
 hogy a nagyobb modellek más modellcsaládokban is jobban rangsorolnak,
 az irány azonban mindkét vizsgált családban megegyezik.
 Az emberi átlagtól való eltérésben a két család ellentétes képet mutat:
-a nagyobb Gemma-4 modellek átlagos eltérése nagyobb, szemben a nagyobb Qwen3.5 modellekével, ami pedig kisebb.
+a nagyobb Gemma-4 modellek átlagos eltérése nagyobb, szemben a nagyobb Qwen3.5 modellekével,
+vagyis a méret növekedésével a skála használata sem közelít egységesen az emberekéhez.
 
 A gondolkodási mód nem javítja szignifikánsan a rangsorolást.
 A 12 párból mindössze négyben magasabb a gondolkodó mód korrelációja,
 a különbségek átlaga pedig az összes párt vizsgálva $-0{,}007$.
 A Gemma-4 és a Qwen3.8 családban a gondolkodó mód korrelációja átlagosan valamivel
 alacsonyabb a közvetlen válaszadó módénál, a Qwen3.5 családban valamivel magasabb.
-A pontszámok értékeinek pontosságára ugyanakkor nagy és ellentétes irányú hatást gyakorol.
-A Qwen3.5 családban például a gondolkodó mód átlagos eltérése jóval kisebb ($-0{,}290$),
-ellentétben a Gemma-4 családdal, ahol a gondolkodó mód eltérése nagyobb ($+0{,}078$, \ref{tab:results:axes}.~táblázat).
+A pontszámok szintjét ugyanakkor látványosan eltolja a gondolkodás:
+a Gemma-4 és a Qwen3.5 család esetében felfelé, a Qwen3.8 családban lefelé mozdulnak el a pontszámok (\ref{tab:results:families}.~táblázat).
+Az, hogy ez segít-e közelebb vinni a pontszámokat az emberek értékeihez, attól függ, hogy honnan indul a modell.
+A közvetlen válaszadó módban erősen szigorú Qwen3.5 család eltérése a gondolkodás hatására jóval kisebb lesz ($-0{,}290$),
+a nagyjából az emberek szintjén pontozó Gemma-4 család viszont optimistább lesz, így a pontszámok túllőnek az emberekén
+($+0{,}078$, \ref{tab:results:axes}.~táblázat).
 A gondolkodás tehát elsősorban a skála használatát változtatja meg,
 a kódrészletek sorrendjét alig befolyásolja.
 A gondolkodó mód jóval több tokent állít elő, és a Qwen3.5 családban jelentős mennyiségű csonkult válaszhoz is vezet,
-a rangsorolásban azonban mégsem jelent előnyt a vizsgált modelleknél.
+a rangsorolásban azonban ennek ellenére sem jelent előnyt a vizsgált modelleknél.
+Az egyik lehetséges oka ennek, hogy az olvashatóság megítélése inkább egy átfogó benyomáson alapul,
+mintsem több lépésből álló következtetésen, a gondolkodás pedig inkább az utóbbiban jelent előnyt.
 
 A promptolási stratégiák között a rangsorolásban szintén nem mutatható ki különbség.
 A négy stratégia korrelációinak átlaga 0,381 és 0,397 közé esik, és sem a Friedman-próba,
@@ -2081,6 +1984,8 @@ A legkedvezőbb átlagos rangja ugyan a \textit{few-shot} stratégiának van,
 a próbák alapján azonban ez véletlen ingadozásból is fakadhat.
 A részletes értékelési szempontokat tartalmazó \textit{zero-shot-detailed} prompt
 átlagosan nem teljesít jobban az egyszerű \textit{zero-shot} promptnál (0,390 és 0,387).
+Ennek oka lehet, hogy a részletes szempontok nélkül is a modellek pontszámai erősen együtt mozognak azokkal a tulajdonságokkal,
+amelyeket a prompt felsorol (\ref{sec:discussion:rq4}.~szakasz).
 Modellváltozaton belül a 144 stratégiapárból mindössze 5 esetében akad kimutatható különbség,
 összesen 4 modellváltozatnál, amelyek közül 3 négybites.
 A legnagyobb modelleknél (Gemma-4 31B, Qwen3.8 27B) egyetlen ilyen különbség sem fordul elő.
@@ -2094,12 +1999,13 @@ a vizsgált tulajdonságok közül egyedül a méret hatása mutat következetes
 A nagyobb modellek valamivel jobban rangsorolnak, ám a különbség csekély,
 és a Gemma-4 családban a 12B méret felett elenyésző.
 A négybites kvantálás és a gondolkodó mód nem befolyásolja kimutathatóan a rangsorolást.
-A gondolkodó mód modellcsaládonként más-más irányban módosítja a pontszámok eltolódását,
+A gondolkodó mód a pontszámok szintjét tolja el,
+és ez a kiindulási eltolástól függően változtat az emberi átlagtól való eltérésen,
 általánosan azonban nem jobb vagy rosszabb a közvetlen válaszadó módhoz képest.
 A promptolási stratégia megválasztása sem befolyásolja kimutathatóan a rangsorolást.
-E hatások mindegyike kisebb, mint a modellcsaládok közötti különbség (\ref{sec:discussion:rq1}.~alszakasz).
+E hatások mindegyike kisebb, mint a modellcsaládok közötti különbség (\ref{sec:discussion:rq1}.~szakasz).
 
-\subsection{Összevetés a korábbi, nem LLM-alapú olvashatósági modellekkel}
+\section{Összevetés a korábbi, nem LLM-alapú olvashatósági modellekkel}
 \label{sec:discussion:classic}
 
 A Scalabrino-féle modell a teljes adathalmazon 0,415-ös korrelációt ért el.
@@ -2158,11 +2064,11 @@ A két eredmény mégsem vethető össze közvetlenül, a CoReEval értéke ugya
 nem egy konkrét modellre és beállításra vonatkozik, hanem a szerzők összesített értéke.
 A CoReEval szerzői az LLM-eket az embereknél optimistábbnak találták,
 a vizsgált modellváltozatok esetében ez azonban nem általános jelenség,
-a Qwen3.5 család például pont, hogy szigorúbb az embereknél (\ref{sec:discussion:rq1}.~alszakasz).
+a Qwen3.5 család például pont, hogy szigorúbb az embereknél (\ref{sec:discussion:rq1}.~szakasz).
 A CoReEval esetében a legkisebb átlagos eltérést a legegyszerűbb, \textit{zero-shot} prompt adta.
 A vizsgált modellváltozatoknál a legkisebb eltérést modellcsaládonként és gondolkodási módonként más stratégia adja
 (\ref{tab:app:errors}.~függeléktáblázat),
-a rangsoroláson pedig a részletesebb promptok sem javítottak jelentősen (\ref{sec:discussion:rq2}.~alszakasz).
+a rangsoroláson pedig a részletesebb promptok sem javítottak jelentősen (\ref{sec:discussion:rq2}.~szakasz).
 
 Az RQ3-ra adott válasz röviden a következőképpen összegezhető:
 a legjobb vizsgált modellváltozatok olvashatósági tanítás nélkül is
@@ -2173,9 +2079,9 @@ a Dorn-féle kódrészleteken viszont a modellváltozatok többsége felülmúlj
 A vizsgált modellváltozatok nem érik el azt az egyezést,
 amelyet egy átlagos emberi értékelő a csoportátlaggal mutat.
 A korábbi modellek jellemzőinek és a metrikákra épülő eredmények kapcsolatait
-a \ref{sec:discussion:rq4}.~alszakasz után tárgyalom.
+a \ref{sec:discussion:rq4}.~szakaszban tárgyalom.
 
-\subsection{A pontszámokkal együtt mozgó kódtulajdonságok}
+\section{A pontszámokkal együtt mozgó kódtulajdonságok}
 \label{sec:discussion:rq4}
 
 A modellváltozatok és az emberek pontszámai javarészt % HAHA érted Java ikszdé (bocs)
@@ -2189,7 +2095,7 @@ A korreláció azonban csupán együttmozgást jelent, és attól,
 hogy egy metrika erősen korrelál a pontszámokkal, még nem következik, hogy az értékelő e szerint dönt.
 
 A jelentésre vonatkozó metrikákkal a modellváltozatok jóval szorosabban mozognak együtt,
-mint az emberek (\ref{tab:results:metrics}.~táblázat).
+mint az emberek (\ref{fig:results:metrics}.~ábra).
 Az átfogó érthetőség korrelációja például az emberek esetében $+0{,}476$, a modellváltozatoknál $+0{,}666$.
 A 24 modellváltozat közül 22 követi kimutathatóan erősebben az elnevezések találóságát,
 az idiómák használatát és a projektkonvenciók követését.
@@ -2229,22 +2135,6 @@ Az összehasonlítás azonban nem teljesen kiegyenlített, mivel egyetlen érté
 Azon, hogy a modellváltozatok pontszámai mely metrikákkal mozognak együtt, a promptolási stratégia alig módosít.
 Egy modellváltozat négy futása között a rangsorhasonlóság a medián értékben mindössze 0,07-tel tér el.
 
-Az RQ4-re adott válasz röviden így összegezhető:
-az emberek és a vizsgált LLM-ek pontszámai nagyrészt ugyanazokkal a kódtulajdonságokkal mozognak együtt.
-Mindkét fél esetében a kód jelentésére vonatkozó tulajdonságok vezetnek,
-de a modellváltozatok ezeket a tulajdonságokat,
-valamint a kód logikai összetettségét erősebben követik.
-A sorhossz és az azonosítóhossz esetében viszont az emberekkel ellentétes irányba mozdulnak el.
-A promptolási stratégiák alig változtatnak azon, hogy az egyes modellváltozatok
-pontszámai melyik metrikákkal mozognak együtt.
-
-% Ezt azért raktam ide, mert egy korábbi visszajelzés alapján megcseréltem
-% a korábbi munkákra épülő kérdés a metrikák sorrendjét a módszertannál,
-% így ha sorrendben szeretném tárgyalni őket akkor ennek itt kell lennie
-% elszakítva a többi eredménytől, vagy onnan hivatkoznék ide előre (az is egy megoldás)
-% Vagy a másik ötlet, hogy a módszertannál megcserélem az RQ3 és 4 számát, viszont a sorrendjük marad
-% (tehát ott az RQ4-et előbb tárgyalnám mint az RQ3-at) és itt maradhatna a jó sorrend
-% Ez nekem már mindegy, ez nem sok meló
 Az eredmények összevethetők a korábbi olvashatósági modellek jellemzőivel is.
 Buse és Weimer adatain az azonosítók és a soronkénti karakterszám mutatta a legszorosabb
 együttmozgást az emberi átlagpontszámmal~\cite{buse2010learning},
@@ -2262,6 +2152,15 @@ a megjegyzések, az elnevezések, a behúzás és a szerkezet~\cite{ouedraogo202
 Ezek közül az elnevezésekre és a megjegyzésekre vonatkozó metrikákkal
 szorosan együtt mozognak a vizsgált modellváltozatok pontszámai,
 a behúzás következetességével viszont csak gyengén ($+0{,}118$).
+
+Az RQ4-re adott válasz röviden így összegezhető:
+az emberek és a vizsgált LLM-ek pontszámai nagyrészt ugyanazokkal a kódtulajdonságokkal mozognak együtt.
+Mindkét fél esetében a kód jelentésére vonatkozó tulajdonságok vezetnek,
+de a modellváltozatok ezeket a tulajdonságokat,
+valamint a kód logikai összetettségét erősebben követik.
+A sorhossz és az azonosítóhossz esetében viszont az emberekkel ellentétes irányba mozdulnak el.
+A promptolási stratégiák alig változtatnak azon, hogy az egyes modellváltozatok
+pontszámai melyik metrikákkal mozognak együtt.
 
 \section{Az eredmények érvényességi korlátai}
 \label{sec:discussion:validity}
@@ -2311,7 +2210,7 @@ Nagyobb keret mellett ezek a modellváltozatok több kódrészletre adhattak vol
 A gondolkodási módra vonatkozó következtetések ezért erre a keretre érvényesek.
 Ugyanazok a modellek pontozták LLM által értékelt metrikákat,
 mint amelyek az olvashatósági pontszámokat is adták.
-A leave-one-out átlagolás ezt csak részben tudja ellensúlyozni (\ref{sec:discussion:rq4}.~alszakasz).
+A leave-one-out átlagolás ezt csak részben tudja ellensúlyozni (\ref{sec:discussion:rq4}.~szakasz).
 A Scalabrino-féle modellt nem futtattam újra, helyette a CoReEval szerzői által közzétett kimeneteket használtam,
 ezért nem tudható pontosan, melyik tanított példánya állította elő őket.
 
@@ -2322,7 +2221,7 @@ Ezek rövid kódrészletek és önálló metódusok, ezért nem biztos, hogy a n
 Mivel mindhárom adathalmaz már évek óta nyilvános, azt sem lehet kizárni,
 hogy a kódrészletek és akár az emberi pontszámok is bekerültek a vizsgált LLM-ek tanítóadatába.
 Ez felfelé torzíthatja az LLM-ek egyezését, így nem dönthető el biztosan csak ebből a kísérletből,
-hogy az LLM-ek új kódon jobban általánosítanak-e, mint a betanított modellek (\ref{sec:discussion:classic}.~alszakasz).
+hogy az LLM-ek új kódon jobban általánosítanak-e, mint a betanított modellek (\ref{sec:discussion:classic}.~szakasz).
 A hat vizsgált modell három modellcsaládhoz tartozik.
 Ilyen limitált számú modellből és modellcsaládból nem vonható le a méret hatására általános következtetés.
 Az eredmények ezért a vizsgált modellekre, a két vizsgált kvantálási szintre és
@@ -2358,7 +2257,7 @@ Egy LLM pontozása tehát egy-egy kódrészlet olvashatóságának konkrét meg�
 hogy két kódrészlet közül melyik az olvashatóbb.
 A pontszámok abszolút értéke ennél is kevésbé megbízható.
 Négy futás kivételével a válaszok kevesebb mint fele egyezik meg az emberek kerekített átlagpontszámával,
-és az eltolás iránya modellcsaládonként és gondolkodási módonként is különbözik (\ref{sec:discussion:rq1}.~alszakasz).
+és az eltolás iránya modellcsaládonként és gondolkodási módonként is különbözik (\ref{sec:discussion:rq1}.~szakasz).
 Ebből következik, hogy ha egy LLM pontszámát küszöbként akarjuk használni, például annak eldöntésére, hogy egy kódrészlet
 elég olvasható-e, akkor a küszöböt érdemes az adott modellváltozathoz igazítani.
 
@@ -2378,9 +2277,8 @@ pontozott kódrészleteken ellenőrizni.
 A rangsorolás terén nem mutatható ki általános különbség a vizsgált promptolási stratégiák között.
 A vizsgált LLM-eknél a részletes értékelési szempontok vagy mintapéldák megadása sem javította általánosan a rangsorolást.
 Az viszont eltér, hogy melyik stratégia viszi közelebb a pontszámokat az emberekéhez,
-ez a modellcsaládtól és a gondolkodási módtól is függ (\ref{sec:discussion:classic}.~alszakasz).
+ez a modellcsaládtól és a gondolkodási módtól is függ (\ref{sec:discussion:classic}.~szakasz).
 Ha a pontszám abszolút értéke is számít, az adott modellváltozathoz érdemes megválasztani a stratégiát.
-
 Olvashatósági tanítás nélkül is a legjobb modellváltozatok rangsorolása
 a Scalabrino-féle modellhez hasonló szintet ért el.
 Ez alapján olyan esetekben is használható lehet akár egy lokálisan futtatott LLM,
@@ -2728,7 +2626,8 @@ A \ref{tab:app:agreement}. és a \ref{tab:app:measures}.~táblázat a
 modellváltozattal. A \ref{tab:app:sources}.~táblázat a modellváltozatok Spearman-korrelációját
 a három forrás-adathalmazon külön-külön is megadja, a Scalabrino-féle modell értékeivel együtt.
 A kvantálás, a méret és a gondolkodási mód tengelyének összes párját a \ref{tab:app:axis:quantization}., a
-\ref{tab:app:axis:size}. és a \ref{tab:app:axis:reasoning}.~táblázat tartalmazza. Futásonként minden mérőszám a
+\ref{tab:app:axis:size}. és a \ref{tab:app:axis:reasoning}.~táblázat tartalmazza. A metrikák
+korrelációit és helyezéseit a \ref{tab:app:metrics}.~táblázat közli. Futásonként minden mérőszám a
 \ref{tab:app:correlations}. és a \ref{tab:app:errors}.~táblázatban szerepel.
 
 \begin{table}[htbp]
@@ -3060,6 +2959,81 @@ A kvantálás, a méret és a gondolkodási mód tengelyének összes párját a
 	stratégia átlagában, Holm-korrigált $p$-értékkel. A pozitív $\Delta\rho$ és a negatív $\Delta$MAE a
 	második modellváltozatnak kedvez. A csillag a Holm-korrekció után is szignifikáns különbséget jelöli.}
 	\label{tab:app:axis:reasoning}
+\end{table}
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\setlength{\tabcolsep}{4pt}
+	\fitwidth{\begin{tabular}{ | l | c | r | r | r | r | r | r | }
+		\hline
+		\textbf{Metrika} &
+		\textbf{Típus} &
+		\multicolumn{2}{c |}{\textbf{Emberek}} & \multicolumn{2}{c |}{\textbf{Modellváltozatok}} &
+		\multicolumn{2}{c |}{\makecell{\textbf{Az embereknél}\\\textbf{(a 24-ből)}}} \\
+		& & $\boldsymbol{\rho}$ & \textbf{rang} &
+		$\boldsymbol{\rho}$ &
+		\textbf{rang} &
+		\textbf{erősebben} &
+		\textbf{gyengébben} \\
+		\hline \hline
+		átfogó érthetőség & LLM & $+0{,}476$ & 1 & $+0{,}666$ & 1 & 18 & 0 \\
+		\hline
+		megjegyzések világossága & LLM & $+0{,}427$ & 2 & $+0{,}435$ & 7 & 0 & 0 \\
+		\hline
+		megjegyzések hasznossága & LLM & $+0{,}405$ & 3 & $+0{,}425$ & 9 & 0 & 0 \\
+		\hline
+		elnevezések következetessége & LLM & $+0{,}383$ & 4 & $+0{,}527$ & 4 & 15 & 0 \\
+		\hline
+		megjegyzéssűrűség & alg. & $+0{,}369$ & 5 & $+0{,}293$ & 12 & 0 & 0 \\
+		\hline
+		kognitív terhelés & LLM & $-0{,}338$ & 6 & $-0{,}480$ & 6 & 16 & 0 \\
+		\hline
+		idiómák használata & LLM & $+0{,}336$ & 7 & $+0{,}612$ & 2 & 22 & 0 \\
+		\hline
+		megjegyzések és kód összhangja & LLM & $+0{,}330$ & 8 & $+0{,}401$ & 10 & 3 & 0 \\
+		\hline
+		nevek kiejthetősége & LLM & $+0{,}321$ & 9 & $+0{,}365$ & 11 & 0 & 0 \\
+		\hline
+		hibakezelés világossága & LLM & $+0{,}316$ & 10 & $+0{,}427$ & 8 & 11 & 0 \\
+		\hline
+		elnevezések találósága & LLM & $+0{,}310$ & 11 & $+0{,}582$ & 3 & 22 & 0 \\
+		\hline
+		projektkonvenciók követése & LLM & $+0{,}272$ & 12 & $+0{,}524$ & 5 & 22 & 0 \\
+		\hline
+		dokumentációs megjegyzések sűrűsége & alg. & $+0{,}269$ & 13 & $+0{,}270$ & 14 & 0 & 0 \\
+		\hline
+		Halstead-térfogat & alg. & $-0{,}247$ & 14 & $-0{,}118$ & 17 & 0 & 8 \\
+		\hline
+		átlagos sorhossz & alg. & $-0{,}241$ & 15 & $+0{,}107$ & 21 & 0 & 24 \\
+		\hline
+		szóközhasználat & alg. & $+0{,}220$ & 16 & $+0{,}112$ & 19 & 0 & 1 \\
+		\hline
+		ciklomatikus komplexitás & alg. & $-0{,}210$ & 17 & $-0{,}280$ & 13 & 8 & 0 \\
+		\hline
+		kódsorok száma & alg. & $-0{,}184$ & 18 & $-0{,}198$ & 16 & 0 & 1 \\
+		\hline
+		átlagos azonosítóhossz & alg. & $-0{,}137$ & 19 & $+0{,}111$ & 20 & 7 & 15 \\
+		\hline
+		behúzás következetessége & alg. & $+0{,}108$ & 20 & $+0{,}118$ & 18 & 0 & 0 \\
+		\hline
+		elnevezési konvenció követése & alg. & $+0{,}098$ & 21 & $+0{,}101$ & 22 & 0 & 0 \\
+		\hline
+		legnagyobb beágyazási mélység & alg. & $-0{,}088$ & 22 & $-0{,}204$ & 15 & 13 & 0 \\
+		\hline
+		foglalt nevek elfedése & alg. & $+0{,}081$ & 23 & $+0{,}060$ & 24 & 0 & 0 \\
+		\hline
+		kapcsos zárójelek következetessége & alg. & $+0{,}059$ & 24 & $+0{,}097$ & 23 & 0 & 0 \\
+		\hline
+	\end{tabular}}
+	\caption[A metrikák és a pontszámok kapcsolata]{A metrikák Spearman-korrelációja az emberi
+	átlagpontszámokkal és a modellváltozatok pontszámaival (a 24 modellváltozat korrelációinak Fisher-féle
+	átlaga), valamint a metrikák helye a két rangsorban. A rangsor a korreláció abszolút értékén alapul, az
+	előjel az irányt mutatja. Az utolsó két oszlop azt adja meg, a 24 modellváltozat közül hánynál nagyobb,
+	illetve kisebb a korreláció abszolút értéke az emberekénél a Holm-korrekció után is szignifikánsan.
+	Ellentétes előjelű korrelációknál ez az összevetés csak az abszolút értékre vonatkozik.
+	A sorok az emberi rangsor szerint követik egymást.}
+	\label{tab:app:metrics}
 \end{table}
 
 \begin{longtable}{ | l | c | r | r | r | r | }
