@@ -2345,29 +2345,37 @@ A dolgozatom központi kérdése az volt, hogy a nyílt súlyú, lokálisan futt
 az emberekhez hasonlóan megítélni a forráskód olvashatóságát.
 Ehhez hat modellt vizsgáltam három modellcsaládból (Gemma-4, Qwen3.5 és Qwen3.8),
 négy- és nyolcbites bites kvantálással, gondolkodó és közvetlen válaszoló módban futtatva.
-A modellek minden beállítási kombinációban (összesen 24) négy promptolási stratégia mentén pontozta a három korábbi adathalmazból összeállított
+A modellek minden beállítási kombinációban (összesen 24) négy promptolási stratégia mentén pontozták a három korábbi adathalmazból összeállított
 421 Java-kódrészletet.
 A kapott pontszámokat az emberi átlagpontszámokkal vetettem össze,
 elsődlegesen Spearman-korreláció segítségével.
 
 A vizsgált LLM-ek minden modellel, kvantálással, gondolkodási móddal és promptolási stratégiával jobban rangsorolták a
-kódrészleteket a véletlennél (RQ1). A korreláció ezek függvényében 0,242 és 0,490 közé esett,
-a mediánja 0,401 volt. A kódrészletek sorrendjét a modellek pontosabban találták
-el, mint a pontszámok értékét. A pontszámok eltolódásának iránya
-modellcsaládonként és gondolkodási módonként is különbözött. A legnagyobb
-eltérés a modellcsaládok között jelentkezett: a Qwen3.8 és a Gemma-4 család
-futásai magasabb korrelációt értek el, mint a Qwen3.5 család futásai.
-%szb: ezekre a helyekre nem csak az eredményekre, hanem már a következtetésre/értelmezésre is gondolni kéne
-%, nem csak a konkrét számokra, meg hogy mi van azok mögött. Ez a következőkre is vonatkozik, emeld ki mindenre 
-% vonatkozóan a fő tanulságokat/észrevételeket a dolgozatból, ne csak a számszerűsített eredményeket
+kódrészleteket a véletlennél (RQ1).
+A korreláció ezek függvényében 0,242 és 0,490 közé esett,
+a mediánja 0,401 volt.
+Ez elmaradt attól, amennyire Buse és Weimer adatain egy átlagos emberi értékelő egyetértett a többi értékelővel (0,55).
+A kódrészletek sorrendjét a modellek pontosabban találták el, mint a pontszámok értékét.
+Az LLM-ek pontszámai eltérő irányban tértek el az emberekétől attól függően, hogy melyik modellcsaládba tartoztak
+illetve milyen gondolkodási módban értékeltek.
+Ennek az eltérésnek az egyik lehetséges oka, hogy az LLM-ek minden kódrészletet a többitől elkülönítve pontoztak,
+míg az emberek ezzel szemben több kódrészletet értékeltek egyszerre, így a pontszámaikat egymáshoz is igazíthatták.
+A legnagyobb eltérés a modellcsaládok között jelentkezett: a Qwen3.8 és a Gemma-4 család
+modelljei magasabb korrelációt értek el, mint a Qwen3.5 család modelljei.
 
 A négybites kvantálás vagy a gondolkodó mód egyik modell
-esetében sem változtatta meg szignifikánsan a korrelációt (RQ2). A modellméret
-hatásának iránya következetes volt, a 16 párból azonban csak kettőnél bizonyult
-szignifikánsnak. A promptolási stratégiák esetében sem jelentkezett általános
-különbség a rangsorolásban. A gondolkodó mód a pontszámok szintjét tolta el, a
-legkisebb eltérést pedig minden modellcsaládban a skálához viszonyítási pontot
-adó stratégiák adták.
+esetében sem változtatta meg szignifikánsan a korrelációt (RQ2).
+Az azonos modellcsaládba tartozó, különböző méretű modellek 16 összehasonlításából
+14 esetben a nagyobb modell mutatott magasabb korrelációt, a különbség viszont csak
+két esetben volt szignifikáns.
+A Gemma-4 családban a korreláció javulásának jelentős része az E4B és a 12B méretű modell között jelentkezett.
+A promptolási stratégiák között nem mutatkozott általános különbség a rangsorolásban,
+vagyis se a részletes értékelési szempontok, sem pedig a példák nem javították a rangsorolást általánosan.
+A gondolkodó mód főként a pontszámok nagyságát befolyásolta, a kódrészletek rangsorára viszont csak csekély hatást gyakorolt.
+Ennek egy lehetséges oka, hogy a kód olvashatóságának megítélése inkább egy átfogó benyomásra támaszkodik,
+nem pedig hosszabb, lépésekre bontott következtetési folyamatra.
+A különböző modellcsaládokban azok a promptolási stratégiák mutatták átlagosan a legkisebb eltérést a emberi pontszámokhoz képest,
+amelyek a pontozási szintek leírását, illetve pontozott példákat is tartalmaztak.
 
 Az LLM-ek teljesítményét összevetettem egy korábbi, nem LLM-alapú olvashatósági modellével is (RQ3).
 A modellek, kvantálások és gondolkodási módok 24 kombinációjából 13 ugyanazokon a kódrészleteken magasabb korrelációt
@@ -2375,29 +2383,47 @@ A modellek, kvantálások és gondolkodási módok 24 kombinációjából 13 ugy
 irányban sem bizonyultak szignifikánsnak. A betanított, jellemzőalapú
 Scalabrino-féle modellhez képest olvashatósági tanítás nélkül is hasonló szinten
 rangsoroltak a legjobban teljesítő LLM-ek.
+Ez azt mutatja, hogy az LLM-ek így olyan esetekben is hasznosak lehetnek,
+ahol nem áll rendelkezésre emberek által értékelt tanítóadat.
+Az emberi értékelőket ugyanakkor nem képesek tökéletesen helyettesíteni,
+mivel az emberek egymás közötti egyezését egyikük sem tudta elérni.
 
 Az LLM-ek és az emberek pontszámai
 javarészt ugyanazokkal a kódmetrikákkal mozogtak együtt, és mindkét oldalon az
-átfogó érthetőség korrelációja volt a legmagasabb (RQ4). A kódrészletek jelentésére
+átfogó érthetőség korrelációja volt a legmagasabb (RQ4).
+Mivel a korreláció azonban csak együttmozgást jelent, ezért nem következik ebből,
+hogy tényleg ezen tulajdonságok alapján döntenek-e az LLM-ek.
+
+A kódrészletek jelentésére
 vonatkozó metrikák többségét az LLM-ek ugyanakkor erősebben követték,
-mint az emberek. Az átlagos sorhossz és az átlagos azonosítóhossz esetében pedig
-pontszámaik az emberekével ellentétes irányban mozogtak. A CoReEval-vizsgálatban
+mint az emberek.
+Ez részben abból fakadhat, hogy ezeknek a metrikák a pontozását is LLM-ek végezték.
+Az átlagos sorhossz és az átlagos azonosítóhossz esetében pedig
+pontszámaik az emberekével ellentétes irányban mozogtak,
+így ha a kód átalakítását egy LLM által adott pontszámra alapoznánk,
+akkor az hosszabb sorok és nevek felé terelhet bennünket.
+A CoReEval-vizsgálatban
 az LLM-ek indoklásaiban gyakran szereplő behúzással ugyanakkor pontszámaik alig
 mozogtak együtt.
+Ez arra utalhat, hogy az LLM-ek az indoklásaikban említett szempontok nem feltétlenül esnek egybe azzal,
+ami szerint a pontszámuk ténylegesen változik.
 
 A vizsgálat eredményei alapján a vizsgált LLM-ek elsősorban arra alkalmasak,
 hogy a kódrészletek egymáshoz viszonyított megítélését végeztessük velük, az
-általuk adott pontszámok abszolút értéke azonban kevésbé megbízható. A
-rangsoroláshoz már a négybitesen kvantált, közvetlen válaszadó módban futtatott
+általuk adott pontszámok abszolút értéke azonban kevésbé megbízható.
+Amennyiben egy LLM pontszámát döntési határként használjuk,
+például annak megítélésére, hogy egy kódrészlet kellően olvashatónak számít-e,
+akkor ezt a határértéket az adott modellhez és annak konkrét beállításához érdemes igazítani.
+A rangsoroláshoz már a négybitesen kvantált, közvetlen válaszadó módban futtatott
 modellek is elegendőnek bizonyultak, ugyanakkor a modellcsalád megválasztása
-fontosabbnak tűnik, mint a kvantálás vagy a gondolkodó mód beállítása. Az
-eredmények érvényességét azonban valamennyire korlátozhatja, hogy az emberi
-pontszámok nagyrészt hallgatóktól származnak, illetve, hogy a kódrészletek
-régóta nyilvánosak. Az is csökkenti a megbízhatóságot, hogy a modellektől
-minden kódrészletet minden beállításban csak egy választ kapott.
+fontosabbnak tűnik, mint a kvantálás vagy a gondolkodó mód beállítása.
+Érdemes ezért egy új modellcsalád használata előtt a modellt emberek által pontozott kódrészleteken ellenőrizni.
+Az eredmények érvényességét azonban korlátozhatja, hogy az emberi pontszámok nagyrészt hallgatóktól származnak,
+illetve, hogy a kódrészletek régóta nyilvánosak, így az LLM-ek tanítóadatai közé is bekerülhettek.
+Az is csökkenti a megbízhatóságot, hogy a modellek minden kódrészletet minden beállításban csak egyszer pontoztak.
 
 Az eredményekből a további kutatások számára több irány is kínálkozik.
-Mivel minden kódrészlet modellbeállításonként és stratégiánként csupán egyetlen választ kapott,
+Mivel a modellek minden kódrészletet minden beállításban csupán egyszer pontoztak,
 így ismételt értékelésekkel meg lehetne mérni például a pontszámok stabilitását.
 A Qwen3.5 család csonkult válaszai miatt érdemes lenne nagyobb gondolkodási kerettel is megvizsgálni a gondolkodó mód hatását.
 A modellméret hatásának általánosításához több olyan modellcsaládra lenne szükség, amelyek több méretben is elérhetők.
