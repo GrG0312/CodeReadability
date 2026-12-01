@@ -475,6 +475,9 @@ Sergeyuk és munkatársai ennek megfelelően a tanításhoz nem használt kódr�
 Ott csak a Scalabrino-féle modell ért el mérsékelt egyezést (a Matthews-féle korrelációs együttható 0,325),
 a többi modellé nulla körül maradt.
 A CoReEval eredményei szerint Java-kódon az LLM-ek korrelációja (0,25) közel azonos a Scalabrino-féle modellével (0,27).
+A Scalabrino-féle modell új kódon mért eredményeit Sergeyuk és munkatársai,
+illetve a CoReEval készítői a saját munkáikban tették közzé.
+Az összefoglaló táblázatban ezért ezek az eredmények az ő munkáik soraiban szerepelnek.
 
 \begin{table}[htb]
 	\centering
@@ -519,18 +522,17 @@ A CoReEval eredményei szerint Java-kódon az LLM-ek korrelációja (0,25) köze
 		\hline \hline
 		Sergeyuk és mtsai \cite{sergeyuk2024reassessing} &
 		Négy korábbi modell újraértékelése ismeretlen kódon &
-		120 generált Java-kódrészlet, 390 fejlesztő értékelésével &
+		390 fejlesztő értékelésével 120 generált Java-kódrészlet &
 		Matthews-együttható: 0,325 a Scalabrino-féle modellnél, a többinél 0 körül \\
 		\hline
 		Ouédraogo és mtsai (CoReEval) \cite{ouedraogo2025coreeval} &
 		10 LLM, 4 promptolási stratégia &
-		656 kódrészlet a három adathalmazból, 3 nyelven &
-		Java-kódon $\rho = 0{,}25$ (Scalabrino-féle modell: 0,27), Python- és CUDA-kódon 0 körül \\ %szb: scalabrinoékhoz 
-		%kötethő eredményeket nem inkább scalabrinoékhoz kén beírni? ok hogy nem ők jelentették, de az ő modellü eredménye értelmezésem szerint
+		656 kódrészlet a három adathalmazból, összesen 3 nyelven &
+		Java-kódon $\rho = 0{,}25$ (Scalabrino-féle modell: 0,27), Python- és CUDA-kódon 0 körül \\
 		\hline
 	\end{tabular}
-	\caption[Az olvashatósági modellek összefoglalása]{Az olvashatósági modellek összefoglalása.} %szb: picit lehetne teljesebb a cím: 
-	% A szakirodalomban pblikált és vizsgált modellek teljesítményének összefoglalása vagy valamiilyesmi
+	\caption[A szakirodalomban publikált és vizsgált modellek teljesítményének összefoglalása]
+	{A szakirodalomban publikált és vizsgált modellek teljesítményének összefoglalása}
 	\label{tab:related:models}
 \end{table}
 
@@ -738,9 +740,13 @@ az nem tekinthető értékelhető válasznak: rögzítem, és a válaszadási ar
 beszámítom, de nem pótolom új válasszal. Hasonlóképpen nem értékelhető az a
 válasz, amelyből hiányzik a pontszám, vagy amely a skálán kívül esik.
 
-A válasz tokenjeinek kiválasztásában a véletlenszerűséget a mintavételi beállítások szabályozzák,
-ilyen például a hőmérséklet (\textit{temperature}). A mintavételi beállításokat a
-modellek fejlesztőinek ajánlásai alapján adom meg, külön a gondolkodó és a
+A válasz tokenjeinek kiválasztásában a véletlenszerűséget a mintavételi beállítások szabályozzák.
+A hőmérséklet (\textit{temperature}) szabja meg, hogy mennyire véletlenszerű a tokenek kiválasztása
+(nagyobb hőmérséklet esetén a kevésbé valószínű tokent is nagyobb valószínűséggel választja).
+A top-p, min-p és top-k a kiválasztható tokenek halmazát szűkíti le,
+míg a jelenléti büntetés (\textit{presence penalty}) pedig csökkenti
+a válaszban már előforduló tokenek kiválasztásának valószínűségét.
+A mintavételi beállításokat a modellek fejlesztőinek ajánlásai alapján adom meg, külön a gondolkodó és a
 közvetlen válaszadó módra is (\ref{tab:method:sampling}.~táblázat).
 A meg nem adott paraméterek alapértelmezett értéket vesznek fel. A
 véletlenszám-generátor kezdőértéke minden pontozáskor ugyanaz (35420).
@@ -751,7 +757,7 @@ véletlenszám-generátor kezdőértéke minden pontozáskor ugyanaz (35420).
 	\begin{tabular}{ | l | l | r | r | r | r | r | }
 		\hline
 		\textbf{Család} & \textbf{Mód} & \textbf{Hőm.} & \textbf{top-p} &
-		\textbf{top-k} & \textbf{min-p} & \textbf{Jelenléti bünt.} \\ %szb: ez az utolsó nem tudom mit jelent.
+		\textbf{top-k} & \textbf{min-p} & \textbf{Jelenléti büntetés} \\
 		\hline \hline
 		Gemma-4 & thinking, no-thinking & 1,0 & 0,95 & 64 & -- & -- \\
 		\hline
@@ -776,10 +782,8 @@ véletlenszám-generátor kezdőértéke minden pontozáskor ugyanaz (35420).
 Az LLM-ek pontszámait az adathalmaz emberi átlagpontszámaival vetem össze.
 Az első kutatási kérdés (\textit{research question}, RQ) tehát a következő:
 
-\textbf{RQ1:} \textit{Mennyire képesek a kis méretű, nyílt súlyú LLM-ek a kód
-olvashatóságát becsülni, és mely modellek becsülik jobban?} %szb: picit tisztábbá tenném:
-% Milyen pontossággal képesek a nyílt súlyú LLM-ek forráskódrészletek olvashatóságát becsülni? vagy ilyesmi
-% ... a második tagmondat sztem tuti nem kell, az implicit benne van az elsőben
+\textbf{RQ1:} \textit{Milyen pontossággal képesek a nyílt súlyú LLM-ek
+forráskódrészletek olvashatóságát becsülni?}
 
 \subsection{Az egyezés mérőszámai}
 
@@ -1420,9 +1424,7 @@ hasonlók, ezeket a \ref{tab:app:measures}.~függeléktáblázat, a futásonkén
 		 & mind & $0{,}434$ & $0{,}709$ & $0{,}355$ & $0{,}670$ & 46,1 & $-0{,}15$ -- $+0{,}16$ & 100,0 \\
 		\hline
 	\end{tabular}}
-	\caption[Az egyezés modellcsaládonként és gondolkodási módonként]{Az egyezés mérőszámai %szb: ahogy itt 
-	% összevonod a családokat, az nagyon vagesz. Ezt szerintem nagyon jó lenne máshol is alkalmazni
-	% igazi terapeuta vagy.
+	\caption[Az egyezés modellcsaládonként és gondolkodási módonként]{Az egyezés mérőszámai
 	modellcsaládonként és gondolkodási módonként, a négy- és a nyolcbites modellváltozatok összes
 	futásán. A Spearman-korreláció a futások értékeinek mediánja, az AUC, a QWK, a MAE és a pontos
 	egyezés a futások értékeinek átlaga. Az eltolás a modellváltozatok eltolásának legkisebb és
@@ -1862,7 +1864,7 @@ Az ötödik szakasz az eredményekre vonatkozó érvényességi korlátokkal fog
 A hatodik szakasz azt foglalja össze, milyen jelentőséggel bírnak az eredmények az LLM-ek
 olvashatósági értékelésben való használata és a további kutatások szempontjából.
 
-\section{Az LLM-ek képessége az olvashatóság becslésére} %szb: esetleg: az olvashatóság megítélésében
+\section{Az LLM-ek teljesítménye az olvashatóság megítélésében}
 \label{sec:discussion:rq1}
 
 A vizsgált LLM-ek mind a 96 futásban a véletlennél jobban rangsorolták a kódrészleteket olvashatóság szerint,
@@ -1930,7 +1932,7 @@ A különbség tehát nem csak a méretből és a csonkult válaszokból fakad,
 hanem valószínűleg a modellcsaládok eltérő tanításából is.
 
 Az RQ1 válasza összefoglalva így szól:
-a vizsgált kis méretű, nyílt súlyú LLM-eket nem finomhangolták olvashatóság értékelésére,
+a vizsgált nyílt súlyú LLM-eket nem finomhangolták olvashatóság értékelésére,
 viszont ennek ellenére is a véletlennél jobban rangsorolják a kódrészleteket.
 Az emberek pontszámait azonban kevésbé találják el, mint a sorrendjüket.
 Ez látható például a modellcsaládonként vagy gondolkodási módonként más-más irányba eltolódó pontszámaikon.
