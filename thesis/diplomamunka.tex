@@ -1555,11 +1555,8 @@ mint a Qwen3.5 9B modell (\ref{fig:results:size}.~ábra).
 	\includegraphics[width=0.49\textwidth]{figures/results_size_qwen.png}
 	\caption[A modellméret hatása]{A nyolcbites modellváltozatok átlagos Spearman-korrelációját (a négy promptolási stratégia átlagát)
 	modellméret szerint, gondolkodási módonként ábrázolja az ábra a Gemma-4 (balra), valamint a Qwen3.5 és
-	a Qwen3.8 (jobbra) családban. A vízszintes tengely a modellek paraméterszámát mutatja milliárdban, a Gemma-4 E4B modellnél
-	az effektív paraméterszámot (4,5 milliárd). %szb: sztem az X tengely a tényleges paraméterszám lehetne, ha már 
-	% a 12b és 31b modellnél nincs különbség az embedding és nem embedding paraméterek közt. 
-	% mármint hogy van, csak ott a 12 és 31 ezeket tartalmazza, az e4b esetén nem, és ez picit következetlen.
-	% helyette azt javaslom, hogy a teljes paraméterszámot helyezd az X tengelyre
+	a Qwen3.8 (jobbra) családban. A vízszintes tengely a modellek paraméterszámát mutatja milliárdban, a Gemma-4 E4B modell
+	esetében a teljes paraméterszámot (8 milliárd) az effektív (4 milliárd) helyett.
 	A Qwen3.8 27B modellt négyzet jelöli. A csillag olyan különbséget jelöl,
 	amely a Holm-korrekció után is szignifikáns.}
 	\label{fig:results:size}
@@ -1579,10 +1576,6 @@ Qwen3.5 modelleknél pedig a közvetlen válaszadó mód eltérése a nagyobb.
 	közvetlen válaszadó és gondolkodó módban mutatja az ábra.}
 	\label{fig:results:reasoning}
 \end{figure}
-
-%szb: random ide szúrom, de mindenhova: esetleg a táblák külső peremeit ha leveszed, főleg ha a jobb és bal 
-% peremeit, sztem sokkal modernebbnek néznek ki. Apróság, nem kötelező, de esetleg megpróbálhatsz így szépíteni, ha
-% persze egyetértesz azzal, hogy úgy szebb
 
 \section{A promptolási stratégiák hatása az értékelésre}
 \label{sec:results:prompting}
@@ -1862,7 +1855,7 @@ A harmadik szakaszban az LLM-ek és a korábbi, nem LLM-alapú olvashatósági m
 a negyedik pedig a pontszámokkal együtt mozgó kódtulajdonságokat értelmezi (RQ4).
 Az ötödik szakasz az eredményekre vonatkozó érvényességi korlátokkal foglalkozik.
 A hatodik szakasz azt foglalja össze, milyen jelentőséggel bírnak az eredmények az LLM-ek
-olvashatósági értékelésben való használata és a további kutatások szempontjából.
+olvashatósági értékelésben való használata szempontjából.
 
 \section{Az LLM-ek teljesítménye az olvashatóság megítélésében}
 \label{sec:discussion:rq1}
@@ -2078,7 +2071,7 @@ Ez összhangban van azzal a feltevéssel, hogy a rövid kódrészletek kevesebb 
 a sok értékelőből képzett átlag pedig megbízhatóbb viszonyítási alapot ad (\ref{sec:discussion:rq2}.~szakasz),
 három forrásból viszont ez nem dönthető el biztosan.
 
-A többi korábbi modellel számszerű %szb: közvetlen
+A többi korábbi modellel közvetlen
 összevetés nem lehetséges, mivel azok eredményeit más adathalmazokon vagy
 bináris címkékre tették közzé. Viszonyítási pontként mégis hasznosak. Buse és
 Weimer modellje saját adatain 0,71-es korrelációt ért
@@ -2203,10 +2196,8 @@ Az LLM-ek indoklásaiban gyakran említett behúzással a pontszámaik ugyanakko
 \label{sec:discussion:validity}
 
 Az eredmények értelmezésénél figyelembe kell venni azokat a tényezőket,
-amelyek a levont következtetések érvényességét behatárolják (\textit{threats to validity}). %szb: nem kell leírni zá
-%rójelben hogy mi szokott lenni angolul ennek a sectionnak a neve
-A szakasz %szb: a section magyarul ebben a kontextusban alfejezet, nem szakasz
-először azt tárgyalja, hogy a vizsgálat valóban azt méri-e, amit mérni kíván.
+amelyek a levont következtetések érvényességét behatárolják.
+A alfejezet először azt tárgyalja, hogy a vizsgálat valóban azt méri-e, amit mérni kíván.
 Utána a mérés körülményeiből adódó korlátokat veszem sorra,
 ezt követően pedig az eredmények általánosíthatóságát tárgyalom.
 A sort végül a statisztikai következtetések korlátaival zárom.
@@ -2287,8 +2278,6 @@ Az eredmények így a hasonló kódrészletekre általánosíthatók, más model
 
 A szakasz azt tekinti át, milyen következményekkel járnak az eredmények
 az LLM-ek olvashatósági értékelésére való használatára nézve.
-Először a gyakorlati következményeket foglalom össze,
-majd a további kutatások lehetséges irányait vázolom.
 
 Az eredmények alapján a vizsgált LLM-ek pontszámai főként arra alkalmasak,
 hogy a kódrészleteket egymáshoz képest ítéljük meg.
@@ -2337,25 +2326,6 @@ Ha egy LLM pontszáma alapján akarjuk a kód átalakítását elvégezni, akkor
 hogy ez a pontszám a hosszabb sorokat és neveket tartalmazó kódot az embereknél olvashatóbbnak jelezheti.
 Ez különösen lényeges lehet, ha az olvashatósági pontszám egy másik modell tanítási céljául fog szolgálni~\cite{sergeyuk2024reassessing}.
 
-Az eredményekből a további kutatások számára több irány is kínálkozik. %szb: a future work inkább röviden tömören a conclusion végén szokott megjelenni
-Mivel minden kódrészlet futásonként csupán egyetlen választ kapott,
-így ismételt futásokkal meg lehetne mérni például a pontszámok stabilitását.
-A Qwen3.5 család csonkult válaszai miatt érdemes lenne nagyobb gondolkodási kerettel is megvizsgálni a gondolkodó mód hatását.
-A modellméret hatásának általánosításához több olyan modellcsaládra lenne szükség, amelyek több méretben is elérhetők.
-A CoReEval-vizsgálatban az LLM-ek Python- és CUDA-kódon gyakorlatilag nem korreláltak az emberekkel~\cite{ouedraogo2025coreeval},
-ezért más nyelvekre a Java-kódon kapott eredmények csak további vizsgálatok elvégzésével terjeszthetők ki.
-Ha a pontszámok eltolódása abból fakad, hogy az LLM minden kódrészletet magában pontoz (\ref{sec:discussion:rq1}.~szakasz),
-akkor a kódrészletek páronkénti összehasonlítása valószínűleg az LLM-ek ítéleteit közelebb vihetné az emberekéhez.
-A modellek indoklásainak rögzítésével pedig közvetlenül összevethető lenne,
-hogy amit az LLM-ek megemlítenek, egyezik-e azzal, ami szerint a pontszámuk ténylegesen változik
-(\ref{sec:discussion:rq4}.~szakasz).
-
-Továbbfejleszthető egyúttal az emberi viszonyítási alap is.
-Új, még nem publikált kódrészletekkel kizárható lenne, hogy a kódrészletek bekerültek a modellek tanítóadatai közé.
-Ezzel az is mérhetővé válna, hogy az LLM-ek mennyire általánosítanak a betanított modellekhez képest.
-Tapasztalt fejlesztők értékelései megmutatnák, mennyiben függnek az eredmények attól,
-hogy az emberi pontszámok nagyrészt hallgatóktól származnak.
-
 \cleardoublepage
 
 
@@ -2374,20 +2344,14 @@ hogy az emberi pontszámok nagyrészt hallgatóktól származnak.
 A dolgozatom központi kérdése az volt, hogy a nyílt súlyú, lokálisan futtatott LLM-ek mennyire tudják
 az emberekhez hasonlóan megítélni a forráskód olvashatóságát.
 Ehhez hat modellt vizsgáltam három modellcsaládból (Gemma-4, Qwen3.5 és Qwen3.8),
-két kvantálással, %szb: akkor már ezt is ideírhatod, hogy 4bites meg 8bites
-gondolkodó és közvetlen válaszoló módban futtatva.
-Az így kapott 24 modellváltozat négy promptolási stratégia mentén pontozta a három korábbi adathalmazból összeállított
-421 Java-kódrészletet, így összesen 96 futás %szb: conclusionban nem szokás a custom szakszavakat használni. Ha az ember csak
-% ezt olvassa, annak is értenie kell kb hogy mi a munka lényege, és itt a futás alatt nem biztos, hogy jóra gondol.
-% ugyanez a modellváltozatra igaz.
-jött létre. A kapott pontszámokat az emberi átlagpontszámokkal vetettem össze,
+négy- és nyolcbites bites kvantálással, gondolkodó és közvetlen válaszoló módban futtatva.
+A modellek minden beállítási kombinációban (összesen 24) négy promptolási stratégia mentén pontozta a három korábbi adathalmazból összeállított
+421 Java-kódrészletet.
+A kapott pontszámokat az emberi átlagpontszámokkal vetettem össze,
 elsődlegesen Spearman-korreláció segítségével.
 
-Az első kutatási kérdésre (RQ1) %szb: az, hogy zárójelesen említed az RQ-kat, rendben van. Viszont ne ez határozza
-% meg a mondataid felépítését. Inkább csak foglald össze a dolgokat, és ahol épp 1 kutatási kérdésre adott választ 
-% tartalmaz a mondatod, vagy magához a kérdéshez van köze, ott zárójelesen tedd oda, hogy btw ez az RQX volt. Rq3nál írok példát
-adott válasz szerint a vizsgált LLM-ek mind a 96 futásban jobban rangsorolták a
-kódrészleteket a véletlennél. A futások korrelációja 0,242 és 0,490 közé esett,
+A vizsgált LLM-ek minden modellel, kvantálással, gondolkodási móddal és promptolási stratégiával jobban rangsorolták a
+kódrészleteket a véletlennél (RQ1). A korreláció ezek függvényében 0,242 és 0,490 közé esett,
 a mediánja 0,401 volt. A kódrészletek sorrendjét a modellek pontosabban találták
 el, mint a pontszámok értékét. A pontszámok eltolódásának iránya
 modellcsaládonként és gondolkodási módonként is különbözött. A legnagyobb
@@ -2397,30 +2361,25 @@ futásai magasabb korrelációt értek el, mint a Qwen3.5 család futásai.
 %, nem csak a konkrét számokra, meg hogy mi van azok mögött. Ez a következőkre is vonatkozik, emeld ki mindenre 
 % vonatkozóan a fő tanulságokat/észrevételeket a dolgozatból, ne csak a számszerűsített eredményeket
 
-A második kutatási kérdés (RQ2) a modelltulajdonságok és a promptolási stratégia
-hatását vizsgálta. A négybites kvantálás vagy a gondolkodó mód egyik pár
-esetében sem változtatta meg szignifikánsan a korrelációt. A modellméret
+A négybites kvantálás vagy a gondolkodó mód egyik modell
+esetében sem változtatta meg szignifikánsan a korrelációt (RQ2). A modellméret
 hatásának iránya következetes volt, a 16 párból azonban csak kettőnél bizonyult
 szignifikánsnak. A promptolási stratégiák esetében sem jelentkezett általános
 különbség a rangsorolásban. A gondolkodó mód a pontszámok szintjét tolta el, a
 legkisebb eltérést pedig minden modellcsaládban a skálához viszonyítási pontot
 adó stratégiák adták.
 
-A harmadik kutatási kérdés (RQ3) célja egy korábbi, nem LLM-alapú olvashatósági
-modellel való összevetés volt. %szb: ugyanaz itt is, mint fent, mint minden rq-nál a szövegbe ne említsd a kutatási 
-% kérdést, de attól tartlmilag ok. Pl.: Munkám során összevetettem az LLM-ek teljesítményét egy korábbi modellel, amely nem 
-% LLM-alapú modell (RQ3). - persze lehetne ezt csinosítani, csak a hozzáállás stílusát mondom.
-A 24 modellváltozat közül 13 ugyanazokon a kódrészleteken magasabb korrelációt
+Az LLM-ek teljesítményét összevetettem egy korábbi, nem LLM-alapú olvashatósági modellével is (RQ3).
+A modellek, kvantálások és gondolkodási módok 24 kombinációjából 13 ugyanazokon a kódrészleteken magasabb korrelációt
 ért el, mint Scalabrino és munkatársainak modellje, a különbségek azonban egyik
 irányban sem bizonyultak szignifikánsnak. A betanított, jellemzőalapú
 Scalabrino-féle modellhez képest olvashatósági tanítás nélkül is hasonló szinten
-rangsoroltak a legjobban teljesítő modellváltozatok.
+rangsoroltak a legjobban teljesítő LLM-ek.
 
-A negyedik kutatási kérdés (RQ4) arra irányult, hogy mely kódtulajdonságokkal
-mozognak együtt a pontszámok. A modellváltozatok és az emberek pontszámai
+Az LLM-ek és az emberek pontszámai
 javarészt ugyanazokkal a kódmetrikákkal mozogtak együtt, és mindkét oldalon az
-átfogó érthetőség korrelációja volt a legmagasabb. A kódrészletek jelentésére
-vonatkozó metrikák többségét a modellváltozatok ugyanakkor erősebben követték,
+átfogó érthetőség korrelációja volt a legmagasabb (RQ4). A kódrészletek jelentésére
+vonatkozó metrikák többségét az LLM-ek ugyanakkor erősebben követték,
 mint az emberek. Az átlagos sorhossz és az átlagos azonosítóhossz esetében pedig
 pontszámaik az emberekével ellentétes irányban mozogtak. A CoReEval-vizsgálatban
 az LLM-ek indoklásaiban gyakran szereplő behúzással ugyanakkor pontszámaik alig
@@ -2434,10 +2393,27 @@ modellek is elegendőnek bizonyultak, ugyanakkor a modellcsalád megválasztása
 fontosabbnak tűnik, mint a kvantálás vagy a gondolkodó mód beállítása. Az
 eredmények érvényességét azonban valamennyire korlátozhatja, hogy az emberi
 pontszámok nagyrészt hallgatóktól származnak, illetve, hogy a kódrészletek
-régóta nyilvánosak. Az is csökkenti a megbízhatóságot, hogy minden kódrészlet
-futásonként csak egy választ kapott. A további kutatásokhoz ezért új
-kódrészletek, lehetőleg tapasztalt fejlesztők értékelései és ismételt futások
-nyújthatnak alapot.
+régóta nyilvánosak. Az is csökkenti a megbízhatóságot, hogy a modellektől
+minden kódrészletet minden beállításban csak egy választ kapott.
+
+Az eredményekből a további kutatások számára több irány is kínálkozik.
+Mivel minden kódrészlet modellbeállításonként és stratégiánként csupán egyetlen választ kapott,
+így ismételt értékelésekkel meg lehetne mérni például a pontszámok stabilitását.
+A Qwen3.5 család csonkult válaszai miatt érdemes lenne nagyobb gondolkodási kerettel is megvizsgálni a gondolkodó mód hatását.
+A modellméret hatásának általánosításához több olyan modellcsaládra lenne szükség, amelyek több méretben is elérhetők.
+A CoReEval-vizsgálatban az LLM-ek Python- és CUDA-kódon gyakorlatilag nem korreláltak az emberekkel~\cite{ouedraogo2025coreeval},
+ezért más nyelvekre a Java-kódon kapott eredmények csak további vizsgálatok elvégzésével terjeszthetők ki.
+Ha a pontszámok eltolódása abból fakad, hogy az LLM minden kódrészletet magában pontoz (\ref{sec:discussion:rq1}.~szakasz),
+akkor a kódrészletek páronkénti összehasonlítása valószínűleg az LLM-ek ítéleteit közelebb vihetné az emberekéhez.
+A modellek indoklásainak rögzítésével pedig közvetlenül összevethető lenne,
+hogy amit az LLM-ek megemlítenek, egyezik-e azzal, ami szerint a pontszámuk ténylegesen változik
+(\ref{sec:discussion:rq4}.~szakasz).
+
+Továbbfejleszthető egyúttal az emberi viszonyítási alap is.
+Új, még nem publikált kódrészletekkel kizárható lenne, hogy a kódrészletek bekerültek a modellek tanítóadatai közé.
+Ezzel az is mérhetővé válna, hogy az LLM-ek mennyire általánosítanak a betanított modellekhez képest.
+Tapasztalt fejlesztők értékelései megmutatnák, mennyiben függnek az eredmények attól,
+hogy az emberi pontszámok nagyrészt hallgatóktól származnak.
 
 \cleardoublepage
 
